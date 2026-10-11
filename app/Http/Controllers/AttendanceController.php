@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Attendance;
+use App\Models\BreakTime;
 use Illuminate\Http\Request;
 
 class AttendanceController extends Controller
@@ -15,12 +17,90 @@ class AttendanceController extends Controller
         $formattedDate = $today->locale('ja')->isoFormat('YYYY年M月D日(ddd)');
         $formattedTime = $today->format('H:i');
 
-        $user->attendance_status = '勤務外';
+        $attendance = Attendance::where('user_id', $user->id)
+            ->whereDate('work_date', $today->toDateString())
+            ->first();
+
+        if (!$attendance) {
+            $user->attendance_status = '勤務外';
+        } elseif ($attendance->clock_out_at !== null) {
+            $user->attendance_status = '退勤済';
+        } elseif ($attendance->breakTimes()->whereNull('break_end_at')->exists()) {
+            $user->attendance_status = '休憩中';
+        } else {
+            $user->attendance_status = '出勤中';
+        }
 
         return view('user.attendance-register', compact(
             'user',
             'formattedDate',
             'formattedTime'
         ));
+    }
+    public function store(Request $request)
+    {
+        $request->validate([
+            'action' => ['required', 'in:clock_in,break_in,break_out,clock_out'],
+        ]);
+
+        $user = $request->user();
+        $today = now();
+
+        $attendance = Attendance::where('user_id', $user->id)
+            ->whereDate('work_date', $today->toDateString())
+            ->first();
+
+        if ($request->action === 'clock_in') {
+            if (!$attendance) {
+                Attendance::create([
+                    'user_id' => $user->id,
+                    'work_date' => $today->toDateString(),
+                    'clock_in_at' => $today,
+                ]);
+            }
+        }
+
+        if ($request->action === 'break_in') {
+            if ($attendance && $attendance->clock_out_at === null) {
+                $isOnBreak = $attendance->breakTimes()
+                    ->whereNull('break_end_at')
+                    ->exists();
+
+                if (!$isOnBreak) {
+                    BreakTime::create([
+                        'attendance_id' => $attendance->id,
+                        'break_start_at' => $today,
+                    ]);
+                }
+            }
+        }
+        if ($request->action === 'break_out') {
+            if ($attendance && $attendance->clock_out_at === null) {
+                $breakTime = $attendance->breakTimes()
+                    ->whereNull('break_end_at')
+                    ->first();
+
+                if ($breakTime) {
+                    $breakTime->update([
+                        'break_end_at' => $today,
+                    ]);
+                }
+            }
+        }
+        if ($request->action === 'clock_out') {
+            if ($attendance && $attendance->clock_out_at === null) {
+                $isOnBreak = $attendance->breakTimes()
+                    ->whereNull('break_end_at')
+                    ->exists();
+
+                if (!$isOnBreak) {
+                    $attendance->update([
+                        'clock_out_at' => $today,
+                    ]);
+                }
+            }
+        }
+
+        return redirect()->route('attendance.index');
     }
 }
