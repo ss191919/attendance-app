@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AttendanceCorrectionController;
 use App\Http\Controllers\AttendanceController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,4 +29,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/attendance/detail/{id}', [AttendanceController::class, 'show'])
         ->name('attendance.show');
+
+    Route::post('/attendance/{id}', [AttendanceCorrectionController::class, 'store'])
+        ->name('attendance.correction.store');
 });
