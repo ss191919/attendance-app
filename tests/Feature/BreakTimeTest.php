@@ -12,6 +12,7 @@ use Tests\TestCase;
 class BreakTimeTest extends TestCase
 {
     use RefreshDatabase;
+
     /**
      * 休憩開始時刻が正しく保存されること
      */
