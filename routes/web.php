@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AttendanceCorrectionController;
 use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\AttendanceCorrectionRequestController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -32,4 +33,9 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/attendance/{id}', [AttendanceCorrectionController::class, 'store'])
         ->name('attendance.correction.store');
+
+    Route::get(
+        '/stamp_correction_request/list',
+        [AttendanceCorrectionRequestController::class, 'index']
+    )->name('correction.requests.index');
 });
