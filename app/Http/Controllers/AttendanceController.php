@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\AttendanceDetailService;
 use App\Services\AttendanceListService;
 use Carbon\Carbon;
 use App\Models\Attendance;
@@ -127,5 +128,20 @@ class AttendanceController extends Controller
             'nextMonth',
             'formattedAttendanceRecords'
         ));
+    }
+    public function show(
+        Request $request,
+        int $id,
+        AttendanceDetailService $service
+    ) {
+        $attendance = $service->getAttendance(
+            $id,
+            $request->user()->id
+        );
+
+        $data = $service->formatAttendance($attendance);
+        $user = $request->user();
+
+        return view('user.user-detail', compact('user', 'data'));
     }
 }

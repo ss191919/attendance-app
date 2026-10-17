@@ -25,4 +25,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/attendance/list', [AttendanceController::class, 'list'])
         ->name('attendance.list');
+
+    Route::get('/attendance/detail/{id}', [AttendanceController::class, 'show'])
+        ->name('attendance.show');
 });
