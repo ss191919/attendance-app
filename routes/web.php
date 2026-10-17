@@ -22,4 +22,7 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/attendance', [AttendanceController::class, 'store'])
         ->name('attendance.store');
+
+    Route::get('/attendance/list', [AttendanceController::class, 'list'])
+        ->name('attendance.list');
 });

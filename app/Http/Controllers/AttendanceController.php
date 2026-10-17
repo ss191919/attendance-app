@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\AttendanceListService;
+use Carbon\Carbon;
 use App\Models\Attendance;
 use App\Models\BreakTime;
 use Illuminate\Http\Request;
@@ -102,5 +104,28 @@ class AttendanceController extends Controller
         }
 
         return redirect()->route('attendance.index');
+    }
+    public function list(Request $request, AttendanceListService $service)
+    {
+        $date = $request->filled('date')
+            ? Carbon::parse($request->query('date'))->startOfMonth()
+            : now()->startOfMonth();
+
+        $previousMonth = $date->copy()->subMonth()->format('Y-m');
+        $nextMonth = $date->copy()->addMonth()->format('Y-m');
+
+        $attendances = $service->getMonthlyAttendances(
+            $request->user()->id,
+            $date
+        );
+
+        $formattedAttendanceRecords = $service->formatAttendances($attendances, $date);
+
+        return view('user.user-attendance-list', compact(
+            'date',
+            'previousMonth',
+            'nextMonth',
+            'formattedAttendanceRecords'
+        ));
     }
 }
