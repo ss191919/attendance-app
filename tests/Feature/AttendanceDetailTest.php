@@ -28,11 +28,12 @@ class AttendanceDetailTest extends TestCase
         ]);
 
         $response = $this->actingAs($user)
-            ->get('/attendance/detail/' . $attendance->id);
+            ->get('/attendance/' . $attendance->id);
 
         $response->assertOk()
             ->assertSee('テストユーザー');
     }
+
     /**
      * 勤怠詳細画面の日付が選択した勤怠の日付と一致すること
      */
@@ -48,12 +49,13 @@ class AttendanceDetailTest extends TestCase
         ]);
 
         $response = $this->actingAs($user)
-            ->get('/attendance/detail/' . $attendance->id);
+            ->get('/attendance/' . $attendance->id);
 
         $response->assertOk()
             ->assertSee('2026年')
             ->assertSee('9月15日');
     }
+
     /**
      * 勤怠詳細画面の出勤・退勤時刻が実際の打刻と一致すること
      */
@@ -69,12 +71,13 @@ class AttendanceDetailTest extends TestCase
         ]);
 
         $response = $this->actingAs($user)
-            ->get('/attendance/detail/' . $attendance->id);
+            ->get('/attendance/' . $attendance->id);
 
         $response->assertOk()
             ->assertSee('value="08:30"', false)
             ->assertSee('value="17:45"', false);
     }
+
     /**
      * 勤怠詳細画面の休憩時刻が実際の休憩記録と一致すること
      */
@@ -100,7 +103,7 @@ class AttendanceDetailTest extends TestCase
         ]);
 
         $response = $this->actingAs($user)
-            ->get('/attendance/detail/' . $attendance->id);
+            ->get('/attendance/' . $attendance->id);
 
         $response->assertOk()
             ->assertSee('value="12:00"', false)

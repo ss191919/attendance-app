@@ -28,7 +28,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/attendance/list', [AttendanceController::class, 'list'])
         ->name('attendance.list');
 
-    Route::get('/attendance/detail/{id}', [AttendanceController::class, 'show'])
+    Route::get('/attendance/{id}', [AttendanceController::class, 'show'])
         ->name('attendance.show');
 
     Route::post('/attendance/{id}', [AttendanceCorrectionController::class, 'store'])
@@ -38,4 +38,7 @@ Route::middleware('auth')->group(function () {
         '/stamp_correction_request/list',
         [AttendanceCorrectionRequestController::class, 'index']
     )->name('correction.requests.index');
+
+    Route::get('/application/{id}', [AttendanceCorrectionRequestController::class, 'show'])
+        ->name('correction.requests.show');
 });

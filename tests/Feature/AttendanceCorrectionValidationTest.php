@@ -22,6 +22,7 @@ class AttendanceCorrectionValidationTest extends TestCase
             'clock_out_at' => '2026-10-17 18:00:00',
         ]);
     }
+
     /**
      * 備考が未入力の場合、指定されたエラーが表示されること
      */
@@ -31,7 +32,7 @@ class AttendanceCorrectionValidationTest extends TestCase
         $user = $attendance->user;
 
         $response = $this->actingAs($user)
-            ->from('/attendance/detail/' . $attendance->id)
+            ->from('/attendance/' . $attendance->id)
             ->post('/attendance/' . $attendance->id, [
                 'new_clock_in' => '09:00',
                 'new_clock_out' => '18:00',
@@ -46,6 +47,7 @@ class AttendanceCorrectionValidationTest extends TestCase
 
         $this->assertDatabaseCount('attendance_correction_requests', 0);
     }
+
     /**
      * 出勤時刻が退勤時刻より後の場合、エラーになること
      */
@@ -55,7 +57,7 @@ class AttendanceCorrectionValidationTest extends TestCase
         $user = $attendance->user;
 
         $response = $this->actingAs($user)
-            ->from('/attendance/detail/' . $attendance->id)
+            ->from('/attendance/' . $attendance->id)
             ->post('/attendance/' . $attendance->id, [
                 'new_clock_in' => '19:00',
                 'new_clock_out' => '18:00',
@@ -70,6 +72,7 @@ class AttendanceCorrectionValidationTest extends TestCase
 
         $this->assertDatabaseCount('attendance_correction_requests', 0);
     }
+
     /**
      * 休憩開始時刻が出勤時刻より前の場合、エラーになること
      */
@@ -79,7 +82,7 @@ class AttendanceCorrectionValidationTest extends TestCase
         $user = $attendance->user;
 
         $response = $this->actingAs($user)
-            ->from('/attendance/detail/' . $attendance->id)
+            ->from('/attendance/' . $attendance->id)
             ->post('/attendance/' . $attendance->id, [
                 'new_clock_in' => '09:00',
                 'new_clock_out' => '18:00',
@@ -94,6 +97,7 @@ class AttendanceCorrectionValidationTest extends TestCase
 
         $this->assertDatabaseCount('attendance_correction_requests', 0);
     }
+
     /**
      * 休憩開始時刻が退勤時刻より後の場合、エラーになること
      */
@@ -103,7 +107,7 @@ class AttendanceCorrectionValidationTest extends TestCase
         $user = $attendance->user;
 
         $response = $this->actingAs($user)
-            ->from('/attendance/detail/' . $attendance->id)
+            ->from('/attendance/' . $attendance->id)
             ->post('/attendance/' . $attendance->id, [
                 'new_clock_in' => '09:00',
                 'new_clock_out' => '18:00',
@@ -118,6 +122,7 @@ class AttendanceCorrectionValidationTest extends TestCase
 
         $this->assertDatabaseCount('attendance_correction_requests', 0);
     }
+
     /**
      * 休憩終了時刻が退勤時刻より後の場合、エラーになること
      */
@@ -127,7 +132,7 @@ class AttendanceCorrectionValidationTest extends TestCase
         $user = $attendance->user;
 
         $response = $this->actingAs($user)
-            ->from('/attendance/detail/' . $attendance->id)
+            ->from('/attendance/' . $attendance->id)
             ->post('/attendance/' . $attendance->id, [
                 'new_clock_in' => '09:00',
                 'new_clock_out' => '18:00',

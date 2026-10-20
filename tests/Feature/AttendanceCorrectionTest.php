@@ -22,6 +22,7 @@ class AttendanceCorrectionTest extends TestCase
             'clock_out_at' => '2026-10-17 18:00:00',
         ]);
     }
+
     /**
      * 正しい入力内容で勤怠修正申請を登録できること
      */
@@ -63,6 +64,7 @@ class AttendanceCorrectionTest extends TestCase
             'clock_out_at' => '2026-10-17 18:00:00',
         ]);
     }
+
     /**
      * 承認待ち申請がある場合、勤怠詳細画面から再申請できないこと
      */
@@ -79,12 +81,13 @@ class AttendanceCorrectionTest extends TestCase
         ]);
 
         $response = $this->actingAs($user)
-            ->get('/attendance/detail/' . $attendance->id);
+            ->get('/attendance/' . $attendance->id);
 
         $response->assertOk();
         $response->assertSee('承認待ちのため修正できません');
         $response->assertDontSee('type="submit"', false);
     }
+
     /**
      * 承認待ち申請がある場合、再申請しても登録されないこと
      */
