@@ -3,6 +3,7 @@
 use App\Http\Controllers\AttendanceCorrectionController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\AttendanceCorrectionRequestController;
+use App\Http\Controllers\Admin\AdminAuthController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -41,4 +42,20 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/application/{id}', [AttendanceCorrectionRequestController::class, 'show'])
         ->name('correction.requests.show');
+});
+
+// 管理者ログイン
+Route::middleware('guest')->group(function () {
+    Route::get('/admin/login', [AdminAuthController::class, 'create'])
+        ->name('admin.login');
+
+    Route::post('/admin/login', [AdminAuthController::class, 'store'])
+        ->name('admin.login.store');
+});
+
+// 管理者専用ルート
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::get('/admin/attendance/list', function () {
+        return view('admin.admin-attendance-list');
+    })->name('admin.attendance.list');
 });
