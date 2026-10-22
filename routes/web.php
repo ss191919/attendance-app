@@ -4,6 +4,7 @@ use App\Http\Controllers\AttendanceCorrectionController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\AttendanceCorrectionRequestController;
 use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\AdminAttendanceController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -55,7 +56,6 @@ Route::middleware('guest')->group(function () {
 
 // 管理者専用ルート
 Route::middleware(['auth', 'admin'])->group(function () {
-    Route::get('/admin/attendance/list', function () {
-        return view('admin.admin-attendance-list');
-    })->name('admin.attendance.list');
+    Route::get('/admin/attendance/list', [AdminAttendanceController::class, 'index'])
+        ->name('admin.attendance.list');
 });
