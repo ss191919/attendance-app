@@ -40,7 +40,9 @@ class AdminLoginTest extends TestCase
         ]);
 
         $response->assertRedirect('/admin/login');
-        $response->assertSessionHasErrors('email');
+        $response->assertSessionHasErrors([
+            'email' => 'ログイン情報が登録されていません',
+        ]);
         $this->assertGuest();
     }
 
@@ -57,7 +59,9 @@ class AdminLoginTest extends TestCase
         ]);
 
         $response->assertRedirect('/admin/login');
-        $response->assertSessionHasErrors('email');
+        $response->assertSessionHasErrors([
+            'email' => 'ログイン情報が登録されていません',
+        ]);
         $this->assertGuest();
     }
 
@@ -104,6 +108,20 @@ class AdminLoginTest extends TestCase
         $response->assertRedirect('/admin/login');
         $response->assertSessionHasErrors([
             'password' => 'パスワードを入力してください',
+        ]);
+
+        $this->assertGuest();
+    }
+    public function test_email_must_be_valid_format(): void
+    {
+        $response = $this->from('/admin/login')->post('/admin/login', [
+            'email' => 'invalid-email',
+            'password' => 'password123',
+        ]);
+
+        $response->assertRedirect('/admin/login');
+        $response->assertSessionHasErrors([
+            'email' => 'メールアドレスはメール形式で入力してください',
         ]);
 
         $this->assertGuest();
