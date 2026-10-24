@@ -63,4 +63,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
     // スタッフ一覧
     Route::get('/admin/staff/list', [StaffController::class, 'index'])
         ->name('admin.staff.list');
+
+    // スタッフ別月次勤怠一覧
+    Route::get('/admin/attendance/staff/{id}', [StaffController::class, 'show'])
+        ->name('admin.attendance.staff.show');
 });
