@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Http\Requests\UserLoginRequest;
+use Laravel\Fortify\Http\Requests\LoginRequest;
 use App\Actions\Fortify\CreateNewUser;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -25,6 +27,8 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->app->bind(LoginRequest::class, UserLoginRequest::class);
+        
         Fortify::createUsersUsing(CreateNewUser::class);
 
         Fortify::registerView(function () {

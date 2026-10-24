@@ -56,4 +56,34 @@ class LoginTest extends TestCase
 
         $this->assertGuest();
     }
+    public function test_user_can_login(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'test@example.com',
+            'password' => Hash::make('password123'),
+            'admin_status' => false,
+        ]);
+
+        $response = $this->post('/login', [
+            'email' => 'test@example.com',
+            'password' => 'password123',
+        ]);
+
+        $response->assertRedirect('/attendance');
+        $this->assertAuthenticatedAs($user);
+    }
+    public function test_email_must_be_valid_format(): void
+    {
+        $response = $this->from('/login')->post('/login', [
+            'email' => 'invalid-email',
+            'password' => 'password123',
+        ]);
+
+        $response->assertRedirect('/login');
+        $response->assertSessionHasErrors([
+            'email' => 'メールアドレスはメール形式で入力してください',
+        ]);
+
+        $this->assertGuest();
+    }
 }
