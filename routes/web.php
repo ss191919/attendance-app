@@ -6,6 +6,7 @@ use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\AttendanceCorrectionRequestController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminAttendanceController;
+use App\Http\Controllers\Admin\AdminAttendanceCorrectionRequestController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -67,4 +68,10 @@ Route::middleware(['auth', 'admin'])->group(function () {
     // スタッフ別月次勤怠一覧
     Route::get('/admin/attendance/staff/{id}', [StaffController::class, 'show'])
         ->name('admin.attendance.staff.show');
+
+    // 管理者の修正申請一覧
+    Route::get(
+        '/admin/stamp_correction_request/list',
+        [AdminAttendanceCorrectionRequestController::class, 'index']
+    )->name('admin.correction.requests.index');
 });
