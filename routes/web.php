@@ -38,10 +38,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/attendance/{id}', [AttendanceCorrectionController::class, 'store'])
         ->name('attendance.correction.store');
 
-    Route::get(
-        '/stamp_correction_request/list',
-        [AttendanceCorrectionRequestController::class, 'index']
-    )->name('correction.requests.index');
+    Route::get('/stamp_correction_request/list', function () {
+        if (auth()->user()->admin_status) {
+            return app(AdminAttendanceCorrectionRequestController::class)->index();
+        }
+
+        return app(AttendanceCorrectionRequestController::class)->index(request());
+    })->name('correction.requests.index');
 
     Route::get('/application/{id}', [AttendanceCorrectionRequestController::class, 'show'])
         ->name('correction.requests.show');
@@ -69,9 +72,12 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/attendance/staff/{id}', [StaffController::class, 'show'])
         ->name('admin.attendance.staff.show');
 
-    // 管理者の修正申請一覧
+    // 管理者の修正申請詳細
     Route::get(
-        '/admin/stamp_correction_request/list',
-        [AdminAttendanceCorrectionRequestController::class, 'index']
-    )->name('admin.correction.requests.index');
+        '/stamp_correction_request/approve/{id}',
+        [AdminAttendanceCorrectionRequestController::class, 'show']
+    )->name('admin.correction.requests.show');
+
+    Route::post('/stamp_correction_request/approve/{id}', [AdminAttendanceCorrectionRequestController::class, 'approve'])
+        ->name('admin.correction.requests.approve');
 });
