@@ -61,6 +61,10 @@ Route::middleware('guest')->group(function () {
 
 // 管理者専用ルート
 Route::middleware(['auth', 'admin'])->group(function () {
+    // 管理者ログアウト
+    Route::post('/admin/logout', [AdminAuthController::class, 'destroy'])
+        ->name('admin.logout');
+        
     Route::get('/admin/attendance/list', [AdminAttendanceController::class, 'index'])
         ->name('admin.attendance.list');
 

@@ -33,4 +33,14 @@ class AdminAuthController extends Controller
 
         return redirect()->intended('/admin/attendance/list');
     }
+    // 管理者ログアウト処理
+    public function destroy(\Illuminate\Http\Request $request)
+    {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/admin/login');
+    }
 }
