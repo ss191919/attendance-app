@@ -111,4 +111,24 @@ class AttendanceDetailTest extends TestCase
             ->assertSee('value="15:00"', false)
             ->assertSee('value="15:15"', false);
     }
+    /**
+     * 他ユーザーの勤怠詳細にはアクセスできないこと
+     */
+    public function test_cannot_view_another_users_attendance(): void
+    {
+        $user = User::factory()->create();
+        $otherUser = User::factory()->create();
+
+        $attendance = Attendance::create([
+            'user_id' => $otherUser->id,
+            'work_date' => '2026-10-17',
+            'clock_in_at' => '2026-10-17 09:00:00',
+            'clock_out_at' => '2026-10-17 18:00:00',
+        ]);
+
+        $response = $this->actingAs($user)
+            ->get('/attendance/' . $attendance->id);
+
+        $response->assertNotFound();
+    }
 }

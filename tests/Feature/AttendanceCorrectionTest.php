@@ -123,4 +123,29 @@ class AttendanceCorrectionTest extends TestCase
             'note' => '2回目の修正申請',
         ]);
     }
+    /**
+     * 他ユーザーの勤怠に修正申請できないこと
+     */
+    public function test_cannot_submit_correction_for_another_users_attendance(): void
+    {
+        $attendance = $this->createAttendance();
+
+        // 勤怠の所有者とは別のユーザーでログイン
+        $otherUser = User::factory()->create();
+
+        $response = $this->actingAs($otherUser)
+            ->post('/attendance/' . $attendance->id, [
+                'new_clock_in' => '09:30',
+                'new_clock_out' => '18:30',
+                'new_break_in' => [],
+                'new_break_out' => [],
+                'comment' => '他人の勤怠への修正申請',
+            ]);
+
+        // 他人の勤怠は404
+        $response->assertNotFound();
+
+        // 修正申請が登録されていないこと
+        $this->assertDatabaseCount('attendance_correction_requests', 0);
+    }
 }

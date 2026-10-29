@@ -102,4 +102,24 @@ class AdminAttendanceCorrectionAuthorizationTest extends TestCase
         $response->assertStatus(200);
         $response->assertViewIs('user.user-application-list');
     }
+    /** @test */
+    public function 一般ユーザーは修正申請の承認詳細画面を閲覧できない()
+    {
+        $user = User::factory()->create([
+            'admin_status' => false,
+        ]);
+
+        $response = $this->actingAs($user)
+            ->get('/stamp_correction_request/approve/1');
+
+        $response->assertForbidden();
+    }
+    /** @test */
+    public function 未ログインユーザーは修正申請の承認詳細画面を閲覧できない()
+    {
+        $response = $this->get('/stamp_correction_request/approve/1');
+
+        $response->assertRedirect('/login');
+        $this->assertGuest();
+    }
 }
