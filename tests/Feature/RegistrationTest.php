@@ -106,4 +106,21 @@ class RegistrationTest extends TestCase
 
         $this->assertAuthenticatedAs($user);
     }
+    public function test_email_must_be_valid_format(): void
+    {
+        $response = $this->from('/register')->post('/register', [
+            'name' => 'テスト',
+            'email' => 'invalid-email',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+        ]);
+
+        $response->assertRedirect('/register');
+
+        $response->assertSessionHasErrors([
+            'email' => 'メールアドレスはメール形式で入力してください',
+        ]);
+
+        $this->assertGuest();
+    }
 }
