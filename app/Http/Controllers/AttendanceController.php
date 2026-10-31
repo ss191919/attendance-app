@@ -14,9 +14,7 @@ class AttendanceController extends Controller
     public function index(Request $request)
     {
         $user = $request->user();
-
         $today = now();
-
         $formattedDate = $today->locale('ja')->isoFormat('YYYY年M月D日(ddd)');
         $formattedTime = $today->format('H:i');
 
@@ -40,6 +38,7 @@ class AttendanceController extends Controller
             'formattedTime'
         ));
     }
+
     public function store(Request $request)
     {
         $request->validate([
@@ -77,6 +76,7 @@ class AttendanceController extends Controller
                 }
             }
         }
+
         if ($request->action === 'break_out') {
             if ($attendance && $attendance->clock_out_at === null) {
                 $breakTime = $attendance->breakTimes()
@@ -90,6 +90,7 @@ class AttendanceController extends Controller
                 }
             }
         }
+
         if ($request->action === 'clock_out') {
             if ($attendance && $attendance->clock_out_at === null) {
                 $isOnBreak = $attendance->breakTimes()
@@ -106,6 +107,7 @@ class AttendanceController extends Controller
 
         return redirect()->route('attendance.index');
     }
+
     public function list(Request $request, AttendanceListService $service)
     {
         $date = $request->filled('date')
@@ -129,18 +131,33 @@ class AttendanceController extends Controller
             'formattedAttendanceRecords'
         ));
     }
+
     public function show(
         Request $request,
         int $id,
         AttendanceDetailService $service
     ) {
+        $user = $request->user();
+
+        if ($user->admin_status) {
+            $attendance = Attendance::with(['user', 'breakTimes'])
+                ->findOrFail($id);
+
+            $attendanceRecord = $service->formatAttendance($attendance);
+            $user = $attendance->user;
+
+            return view(
+                'admin.admin-detail',
+                compact('user', 'attendanceRecord')
+            );
+        }
+
         $attendance = $service->getAttendance(
             $id,
-            $request->user()->id
+            $user->id
         );
 
         $data = $service->formatAttendance($attendance);
-        $user = $request->user();
 
         return view('user.user-detail', compact('user', 'data'));
     }

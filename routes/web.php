@@ -35,8 +35,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/attendance/{id}', [AttendanceController::class, 'show'])
         ->name('attendance.show');
 
-    Route::post('/attendance/{id}', [AttendanceCorrectionController::class, 'store'])
-        ->name('attendance.correction.store');
+    Route::post('/attendance/{id}', function (\App\Http\Requests\AttendanceCorrectionRequest $request, int $id) {
+        if ($request->user()->admin_status) {
+            return app(
+                \App\Http\Controllers\Admin\AdminAttendanceUpdateController::class
+            )->update($request, $id);
+        }
+
+        return app(AttendanceCorrectionController::class)->store($request, $id);
+    })->name('attendance.correction.store');
 
     Route::get('/stamp_correction_request/list', function () {
         if (auth()->user()->admin_status) {
