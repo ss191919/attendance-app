@@ -106,6 +106,7 @@ class RegistrationTest extends TestCase
 
         $this->assertAuthenticatedAs($user);
     }
+
     public function test_email_must_be_valid_format(): void
     {
         $response = $this->from('/register')->post('/register', [

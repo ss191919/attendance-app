@@ -83,6 +83,7 @@ class AdminLoginTest extends TestCase
 
         $response->assertRedirect('/login');
     }
+
     public function test_email_is_required(): void
     {
         $response = $this->from('/admin/login')->post('/admin/login', [
@@ -112,6 +113,7 @@ class AdminLoginTest extends TestCase
 
         $this->assertGuest();
     }
+
     public function test_email_must_be_valid_format(): void
     {
         $response = $this->from('/admin/login')->post('/admin/login', [

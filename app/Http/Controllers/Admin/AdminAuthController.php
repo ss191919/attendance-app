@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AdminLoginRequest;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
@@ -23,7 +24,7 @@ class AdminAuthController extends Controller
         // 管理者のみログインを許可
         $credentials['admin_status'] = true;
 
-        if (!Auth::attempt($credentials)) {
+        if (! Auth::attempt($credentials)) {
             throw ValidationException::withMessages([
                 'email' => 'ログイン情報が登録されていません',
             ]);
@@ -33,8 +34,9 @@ class AdminAuthController extends Controller
 
         return redirect()->intended('/admin/attendance/list');
     }
+
     // 管理者ログアウト処理
-    public function destroy(\Illuminate\Http\Request $request)
+    public function destroy(Request $request)
     {
         Auth::logout();
 

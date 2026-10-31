@@ -22,6 +22,7 @@ class AdminLogoutTest extends TestCase
         $response->assertRedirect('/admin/login');
         $this->assertGuest();
     }
+
     public function test_general_user_cannot_use_admin_logout(): void
     {
         $user = User::factory()->create([
@@ -34,6 +35,7 @@ class AdminLogoutTest extends TestCase
         $response->assertForbidden();
         $this->assertAuthenticatedAs($user);
     }
+
     public function test_guest_is_redirected_from_admin_logout(): void
     {
         $response = $this->post('/admin/logout');

@@ -26,6 +26,7 @@ class AttendanceAuthenticationTest extends TestCase
 
         $response->assertRedirect('/login');
     }
+
     public function test_guest_cannot_access_attendance_detail(): void
     {
         $response = $this->get('/attendance/1');
@@ -39,6 +40,7 @@ class AttendanceAuthenticationTest extends TestCase
 
         $response->assertRedirect('/login');
     }
+
     public function test_guest_cannot_submit_attendance(): void
     {
         $response = $this->post('/attendance', [
@@ -48,6 +50,7 @@ class AttendanceAuthenticationTest extends TestCase
         $response->assertRedirect('/login');
         $this->assertGuest();
     }
+
     public function test_guest_cannot_submit_attendance_correction(): void
     {
         $response = $this->post('/attendance/1', [

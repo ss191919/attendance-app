@@ -2,9 +2,9 @@
 
 namespace App\Services\Admin;
 
-use Illuminate\Support\Fluent;
 use App\Models\Attendance;
 use Carbon\Carbon;
+use Illuminate\Support\Fluent;
 
 class DailyAttendanceService
 {

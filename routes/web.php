@@ -1,12 +1,14 @@
 <?php
 
-use App\Http\Controllers\Admin\StaffController;
-use App\Http\Controllers\AttendanceCorrectionController;
-use App\Http\Controllers\AttendanceController;
-use App\Http\Controllers\AttendanceCorrectionRequestController;
-use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminAttendanceController;
 use App\Http\Controllers\Admin\AdminAttendanceCorrectionRequestController;
+use App\Http\Controllers\Admin\AdminAttendanceUpdateController;
+use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\StaffController;
+use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\AttendanceCorrectionController;
+use App\Http\Controllers\AttendanceCorrectionRequestController;
+use App\Http\Requests\AttendanceCorrectionRequest;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -35,10 +37,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/attendance/{id}', [AttendanceController::class, 'show'])
         ->name('attendance.show');
 
-    Route::post('/attendance/{id}', function (\App\Http\Requests\AttendanceCorrectionRequest $request, int $id) {
+    Route::post('/attendance/{id}', function (AttendanceCorrectionRequest $request, int $id) {
         if ($request->user()->admin_status) {
             return app(
-                \App\Http\Controllers\Admin\AdminAttendanceUpdateController::class
+                AdminAttendanceUpdateController::class
             )->update($request, $id);
         }
 
@@ -71,7 +73,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     // 管理者ログアウト
     Route::post('/admin/logout', [AdminAuthController::class, 'destroy'])
         ->name('admin.logout');
-        
+
     Route::get('/admin/attendance/list', [AdminAttendanceController::class, 'index'])
         ->name('admin.attendance.list');
 

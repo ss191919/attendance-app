@@ -43,6 +43,7 @@ class BreakTimeTest extends TestCase
             Carbon::setTestNow();
         }
     }
+
     /**
      * 休憩終了時刻が正しく保存されること
      */
@@ -79,6 +80,7 @@ class BreakTimeTest extends TestCase
             Carbon::setTestNow();
         }
     }
+
     /**
      * 1日に複数回の休憩を記録できること
      */

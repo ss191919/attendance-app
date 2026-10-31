@@ -20,8 +20,8 @@ class AdminAttendanceUpdateController extends Controller
 
         DB::transaction(function () use ($attendance, $validated, $date) {
             $attendance->update([
-                'clock_in_at' => Carbon::parse($date . ' ' . $validated['new_clock_in']),
-                'clock_out_at' => Carbon::parse($date . ' ' . $validated['new_clock_out']),
+                'clock_in_at' => Carbon::parse($date.' '.$validated['new_clock_in']),
+                'clock_out_at' => Carbon::parse($date.' '.$validated['new_clock_out']),
                 'note' => $validated['comment'],
             ]);
 
@@ -33,13 +33,13 @@ class AdminAttendanceUpdateController extends Controller
             foreach ($breakIns as $index => $breakIn) {
                 $breakOut = $breakOuts[$index] ?? null;
 
-                if (!$breakIn || !$breakOut) {
+                if (! $breakIn || ! $breakOut) {
                     continue;
                 }
 
                 $attendance->breakTimes()->create([
-                    'break_start_at' => Carbon::parse($date . ' ' . $breakIn),
-                    'break_end_at' => Carbon::parse($date . ' ' . $breakOut),
+                    'break_start_at' => Carbon::parse($date.' '.$breakIn),
+                    'break_end_at' => Carbon::parse($date.' '.$breakOut),
                 ]);
             }
         });

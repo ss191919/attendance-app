@@ -31,10 +31,10 @@ class AttendanceCorrectionController extends Controller
         DB::transaction(function () use ($attendance, $validated, $date) {
             $correction = $attendance->correctionRequests()->create([
                 'requested_clock_in_at' => Carbon::parse(
-                    $date . ' ' . $validated['new_clock_in']
+                    $date.' '.$validated['new_clock_in']
                 ),
                 'requested_clock_out_at' => Carbon::parse(
-                    $date . ' ' . $validated['new_clock_out']
+                    $date.' '.$validated['new_clock_out']
                 ),
                 'note' => $validated['comment'],
                 'status' => Correction::STATUS_PENDING,
@@ -47,13 +47,13 @@ class AttendanceCorrectionController extends Controller
                 $breakOut = $breakOuts[$index] ?? null;
 
                 // 開始・終了が両方空欄の休憩行は保存しない
-                if (!$breakIn || !$breakOut) {
+                if (! $breakIn || ! $breakOut) {
                     continue;
                 }
 
                 $correction->breakCorrectionRequests()->create([
-                    'break_start_at' => Carbon::parse($date . ' ' . $breakIn),
-                    'break_end_at' => Carbon::parse($date . ' ' . $breakOut),
+                    'break_start_at' => Carbon::parse($date.' '.$breakIn),
+                    'break_end_at' => Carbon::parse($date.' '.$breakOut),
                 ]);
             }
         });

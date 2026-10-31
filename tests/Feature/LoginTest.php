@@ -56,6 +56,7 @@ class LoginTest extends TestCase
 
         $this->assertGuest();
     }
+
     public function test_user_can_login(): void
     {
         $user = User::factory()->create([
@@ -72,6 +73,7 @@ class LoginTest extends TestCase
         $response->assertRedirect('/attendance');
         $this->assertAuthenticatedAs($user);
     }
+
     public function test_email_must_be_valid_format(): void
     {
         $response = $this->from('/login')->post('/login', [

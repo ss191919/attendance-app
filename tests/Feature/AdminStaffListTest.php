@@ -82,7 +82,7 @@ class AdminStaffListTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee(
-            '/admin/attendance/staff/' . $staff->id
+            '/admin/attendance/staff/'.$staff->id
         );
     }
 

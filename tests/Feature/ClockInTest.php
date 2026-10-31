@@ -11,6 +11,7 @@ use Tests\TestCase;
 class ClockInTest extends TestCase
 {
     use RefreshDatabase;
+
     /**
      * 出勤すると現在日時が出勤時刻として保存されること
      */
@@ -36,6 +37,7 @@ class ClockInTest extends TestCase
             Carbon::setTestNow();
         }
     }
+
     /**
      * 出勤済みの場合、再度出勤しても記録が増えないこと
      */

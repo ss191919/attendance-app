@@ -37,7 +37,7 @@ class AttendanceCorrectionRequestDetailTest extends TestCase
         $application = $this->createTestCorrectionRequest($user, 'pending');
 
         $response = $this->actingAs($user)
-            ->get('/application/' . $application->id);
+            ->get('/application/'.$application->id);
 
         $response->assertRedirect(
             route('attendance.show', $application->attendance_id)
@@ -61,7 +61,7 @@ class AttendanceCorrectionRequestDetailTest extends TestCase
         $application = $this->createTestCorrectionRequest($user, 'approved');
 
         $response = $this->actingAs($user)
-            ->get('/application/' . $application->id);
+            ->get('/application/'.$application->id);
 
         $response->assertRedirect(
             route('attendance.show', $application->attendance_id)
@@ -87,7 +87,7 @@ class AttendanceCorrectionRequestDetailTest extends TestCase
         $application = $this->createTestCorrectionRequest($otherUser, 'pending');
 
         $response = $this->actingAs($user)
-            ->get('/application/' . $application->id);
+            ->get('/application/'.$application->id);
 
         $response->assertNotFound();
     }

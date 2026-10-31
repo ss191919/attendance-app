@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Attendance;
+use App\Models\BreakTime;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -24,6 +26,7 @@ class AdminAttendanceListTest extends TestCase
         $response->assertViewIs('admin.admin-attendance-list');
         $response->assertSee('2026年10月07日の勤怠');
     }
+
     /** @test */
     public function 管理者はスタッフの勤怠情報を閲覧できる()
     {
@@ -36,7 +39,7 @@ class AdminAttendanceListTest extends TestCase
             'admin_status' => false,
         ]);
 
-        \App\Models\Attendance::create([
+        Attendance::create([
             'user_id' => $staff->id,
             'work_date' => '2026-10-07',
             'clock_in_at' => '2026-10-07 09:00:00',
@@ -51,6 +54,7 @@ class AdminAttendanceListTest extends TestCase
         $response->assertSee('09:00');
         $response->assertSee('18:00');
     }
+
     /** @test */
     public function 管理者は休憩時間と合計勤務時間を確認できる()
     {
@@ -62,14 +66,14 @@ class AdminAttendanceListTest extends TestCase
             'admin_status' => false,
         ]);
 
-        $attendance = \App\Models\Attendance::create([
+        $attendance = Attendance::create([
             'user_id' => $staff->id,
             'work_date' => '2026-10-07',
             'clock_in_at' => '2026-10-07 09:00:00',
             'clock_out_at' => '2026-10-07 18:00:00',
         ]);
 
-        \App\Models\BreakTime::create([
+        BreakTime::create([
             'attendance_id' => $attendance->id,
             'break_start_at' => '2026-10-07 12:00:00',
             'break_end_at' => '2026-10-07 13:00:00',
@@ -87,6 +91,7 @@ class AdminAttendanceListTest extends TestCase
                 && $record->total_time === '8:00';
         });
     }
+
     /** @test */
     public function 指定日以外の勤怠データは表示されない()
     {
@@ -99,7 +104,7 @@ class AdminAttendanceListTest extends TestCase
         ]);
 
         // 10月7日の勤怠
-        \App\Models\Attendance::create([
+        Attendance::create([
             'user_id' => $staff->id,
             'work_date' => '2026-10-07',
             'clock_in_at' => '2026-10-07 09:00:00',
@@ -107,7 +112,7 @@ class AdminAttendanceListTest extends TestCase
         ]);
 
         // 10月8日の勤怠
-        \App\Models\Attendance::create([
+        Attendance::create([
             'user_id' => $staff->id,
             'work_date' => '2026-10-08',
             'clock_in_at' => '2026-10-08 10:00:00',
@@ -121,6 +126,7 @@ class AdminAttendanceListTest extends TestCase
         $response->assertSee('09:00');
         $response->assertDontSee('10:00');
     }
+
     /** @test */
     public function 管理者は前日と翌日へ切り替えられる()
     {
@@ -139,6 +145,7 @@ class AdminAttendanceListTest extends TestCase
         $response->assertSee('date=2026-10-06');
         $response->assertSee('date=2026-10-08');
     }
+
     /** @test */
     public function 一般ユーザーは管理者日次勤怠一覧にアクセスできない()
     {
@@ -151,6 +158,7 @@ class AdminAttendanceListTest extends TestCase
 
         $response->assertStatus(403);
     }
+
     /** @test */
     public function 未ログインユーザーは管理者日次勤怠一覧にアクセスできない()
     {

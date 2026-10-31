@@ -12,6 +12,7 @@ use Tests\TestCase;
 class AttendanceStatusTest extends TestCase
 {
     use RefreshDatabase;
+
     /**
      * 勤怠登録画面に現在の日付と時刻が正しく表示されること
      */
@@ -32,6 +33,7 @@ class AttendanceStatusTest extends TestCase
             Carbon::setTestNow();
         }
     }
+
     /**
      * 出勤前は勤務外と表示されること
      */
@@ -51,6 +53,7 @@ class AttendanceStatusTest extends TestCase
             Carbon::setTestNow();
         }
     }
+
     /**
      * 出勤後は出勤中と表示されること
      */
@@ -77,6 +80,7 @@ class AttendanceStatusTest extends TestCase
             Carbon::setTestNow();
         }
     }
+
     /**
      * 休憩開始後は休憩中と表示されること
      */
@@ -108,6 +112,7 @@ class AttendanceStatusTest extends TestCase
             Carbon::setTestNow();
         }
     }
+
     /**
      * 退勤後は退勤済と表示されること
      */

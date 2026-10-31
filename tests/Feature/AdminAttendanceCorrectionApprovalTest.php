@@ -2,10 +2,10 @@
 
 namespace Tests\Feature;
 
-use App\Models\BreakTime;
-use App\Models\BreakCorrectionRequest;
 use App\Models\Attendance;
 use App\Models\AttendanceCorrectionRequest;
+use App\Models\BreakCorrectionRequest;
+use App\Models\BreakTime;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -42,10 +42,10 @@ class AdminAttendanceCorrectionApprovalTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->post('/stamp_correction_request/approve/' . $correction->id);
+            ->post('/stamp_correction_request/approve/'.$correction->id);
 
         $response->assertRedirect(
-            '/stamp_correction_request/approve/' . $correction->id
+            '/stamp_correction_request/approve/'.$correction->id
         );
 
         $this->assertDatabaseHas('attendance_correction_requests', [
@@ -60,6 +60,7 @@ class AdminAttendanceCorrectionApprovalTest extends TestCase
             'note' => '打刻時刻を修正',
         ]);
     }
+
     /** @test */
     public function 管理者が修正申請を承認すると休憩時間が更新される()
     {
@@ -99,10 +100,10 @@ class AdminAttendanceCorrectionApprovalTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->post('/stamp_correction_request/approve/' . $correction->id);
+            ->post('/stamp_correction_request/approve/'.$correction->id);
 
         $response->assertRedirect(
-            '/stamp_correction_request/approve/' . $correction->id
+            '/stamp_correction_request/approve/'.$correction->id
         );
 
         $this->assertDatabaseHas('break_times', [
@@ -119,6 +120,7 @@ class AdminAttendanceCorrectionApprovalTest extends TestCase
 
         $this->assertDatabaseCount('break_times', 1);
     }
+
     /** @test */
     public function 承認済みの修正申請を再承認しても休憩データは重複しない()
     {
@@ -151,7 +153,7 @@ class AdminAttendanceCorrectionApprovalTest extends TestCase
             'break_end_at' => '2026-10-12 13:00:00',
         ]);
 
-        $url = '/stamp_correction_request/approve/' . $correction->id;
+        $url = '/stamp_correction_request/approve/'.$correction->id;
 
         $this->actingAs($admin)->post($url)->assertRedirect($url);
 

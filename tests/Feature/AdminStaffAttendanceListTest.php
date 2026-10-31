@@ -24,7 +24,7 @@ class AdminStaffAttendanceListTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->get('/admin/attendance/staff/' . $staff->id . '?date=2026-10');
+            ->get('/admin/attendance/staff/'.$staff->id.'?date=2026-10');
 
         $response->assertStatus(200);
         $response->assertViewIs('admin.staff-attendance-list');
@@ -50,7 +50,7 @@ class AdminStaffAttendanceListTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->get('/admin/attendance/staff/' . $staff->id . '?date=2026-10');
+            ->get('/admin/attendance/staff/'.$staff->id.'?date=2026-10');
 
         $response->assertStatus(200);
         $response->assertSee('09:00');
@@ -80,7 +80,7 @@ class AdminStaffAttendanceListTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->get('/admin/attendance/staff/' . $staff->id . '?date=2026-10');
+            ->get('/admin/attendance/staff/'.$staff->id.'?date=2026-10');
 
         $response->assertStatus(200);
         $response->assertDontSee('10:15');
@@ -99,7 +99,7 @@ class AdminStaffAttendanceListTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->get('/admin/attendance/staff/' . $staff->id . '?date=2026-10');
+            ->get('/admin/attendance/staff/'.$staff->id.'?date=2026-10');
 
         $response->assertStatus(200);
         $response->assertViewHas('previousMonth', '2026-09');
@@ -108,7 +108,7 @@ class AdminStaffAttendanceListTest extends TestCase
     }
 
     /** @test */
-    public function 存在しないスタッフIDは404になる()
+    public function test_nonexistent_staff_returns_404()
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -128,7 +128,7 @@ class AdminStaffAttendanceListTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->get('/admin/attendance/staff/' . $admin->id);
+            ->get('/admin/attendance/staff/'.$admin->id);
 
         $response->assertStatus(404);
     }
@@ -145,7 +145,7 @@ class AdminStaffAttendanceListTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->get('/admin/attendance/staff/' . $staff->id . '?date=invalid');
+            ->get('/admin/attendance/staff/'.$staff->id.'?date=invalid');
 
         $response->assertSessionHasErrors('date');
     }
@@ -158,7 +158,7 @@ class AdminStaffAttendanceListTest extends TestCase
         ]);
 
         $response = $this->actingAs($staff)
-            ->get('/admin/attendance/staff/' . $staff->id);
+            ->get('/admin/attendance/staff/'.$staff->id);
 
         $response->assertStatus(403);
     }
@@ -170,7 +170,7 @@ class AdminStaffAttendanceListTest extends TestCase
             'admin_status' => false,
         ]);
 
-        $response = $this->get('/admin/attendance/staff/' . $staff->id);
+        $response = $this->get('/admin/attendance/staff/'.$staff->id);
 
         $response->assertStatus(302);
         $response->assertRedirect('/login');

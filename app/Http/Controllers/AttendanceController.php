@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Attendance;
+use App\Models\BreakTime;
 use App\Services\AttendanceDetailService;
 use App\Services\AttendanceListService;
 use Carbon\Carbon;
-use App\Models\Attendance;
-use App\Models\BreakTime;
 use Illuminate\Http\Request;
 
 class AttendanceController extends Controller
@@ -22,7 +22,7 @@ class AttendanceController extends Controller
             ->whereDate('work_date', $today->toDateString())
             ->first();
 
-        if (!$attendance) {
+        if (! $attendance) {
             $user->attendance_status = '勤務外';
         } elseif ($attendance->clock_out_at !== null) {
             $user->attendance_status = '退勤済';
@@ -53,7 +53,7 @@ class AttendanceController extends Controller
             ->first();
 
         if ($request->action === 'clock_in') {
-            if (!$attendance) {
+            if (! $attendance) {
                 Attendance::create([
                     'user_id' => $user->id,
                     'work_date' => $today->toDateString(),
@@ -68,7 +68,7 @@ class AttendanceController extends Controller
                     ->whereNull('break_end_at')
                     ->exists();
 
-                if (!$isOnBreak) {
+                if (! $isOnBreak) {
                     BreakTime::create([
                         'attendance_id' => $attendance->id,
                         'break_start_at' => $today,
@@ -97,7 +97,7 @@ class AttendanceController extends Controller
                     ->whereNull('break_end_at')
                     ->exists();
 
-                if (!$isOnBreak) {
+                if (! $isOnBreak) {
                     $attendance->update([
                         'clock_out_at' => $today,
                     ]);

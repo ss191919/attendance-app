@@ -34,7 +34,7 @@ class AdminAttendanceDetailTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->get('/attendance/' . $attendance->id);
+            ->get('/attendance/'.$attendance->id);
 
         $response->assertOk()
             ->assertSee('テストスタッフ')
@@ -44,6 +44,7 @@ class AdminAttendanceDetailTest extends TestCase
             ->assertSee('value="18:00"', false)
             ->assertSee('勤怠確認テスト');
     }
+
     /**
      * 管理者が選択したスタッフの休憩時間を確認できること
      */
@@ -70,11 +71,10 @@ class AdminAttendanceDetailTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->get('/attendance/' . $attendance->id);
+            ->get('/attendance/'.$attendance->id);
 
         $response->assertOk()
             ->assertSee('value="12:00"', false)
             ->assertSee('value="12:45"', false);
     }
 }
-

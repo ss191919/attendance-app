@@ -59,7 +59,7 @@ class AttendanceCorrectionRequest extends FormRequest
             $breakIns = $this->input('new_break_in', []);
             $breakOuts = $this->input('new_break_out', []);
 
-            if (!is_array($breakIns) || !is_array($breakOuts)) {
+            if (! is_array($breakIns) || ! is_array($breakOuts)) {
                 return;
             }
 
@@ -71,24 +71,26 @@ class AttendanceCorrectionRequest extends FormRequest
                 $breakIn = $breakIns[$index] ?? null;
                 $breakOut = $breakOuts[$index] ?? null;
 
-                if ($breakIn && !$breakOut) {
+                if ($breakIn && ! $breakOut) {
                     $validator->errors()->add(
                         "new_break_out.$index",
                         '休憩時間が不適切な値です'
                     );
+
                     continue;
                 }
 
-                if (!$breakIn && $breakOut) {
+                if (! $breakIn && $breakOut) {
                     $validator->errors()->add(
                         "new_break_in.$index",
                         '休憩時間が不適切な値です'
                     );
+
                     continue;
                 }
 
                 if (
-                    !$breakIn || !$breakOut
+                    ! $breakIn || ! $breakOut
                     || $validator->errors()->has("new_break_in.$index")
                     || $validator->errors()->has("new_break_out.$index")
                 ) {

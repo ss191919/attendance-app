@@ -32,8 +32,8 @@ class AttendanceCorrectionValidationTest extends TestCase
         $user = $attendance->user;
 
         $response = $this->actingAs($user)
-            ->from('/attendance/' . $attendance->id)
-            ->post('/attendance/' . $attendance->id, [
+            ->from('/attendance/'.$attendance->id)
+            ->post('/attendance/'.$attendance->id, [
                 'new_clock_in' => '09:00',
                 'new_clock_out' => '18:00',
                 'new_break_in' => ['12:00'],
@@ -57,8 +57,8 @@ class AttendanceCorrectionValidationTest extends TestCase
         $user = $attendance->user;
 
         $response = $this->actingAs($user)
-            ->from('/attendance/' . $attendance->id)
-            ->post('/attendance/' . $attendance->id, [
+            ->from('/attendance/'.$attendance->id)
+            ->post('/attendance/'.$attendance->id, [
                 'new_clock_in' => '19:00',
                 'new_clock_out' => '18:00',
                 'new_break_in' => [],
@@ -82,8 +82,8 @@ class AttendanceCorrectionValidationTest extends TestCase
         $user = $attendance->user;
 
         $response = $this->actingAs($user)
-            ->from('/attendance/' . $attendance->id)
-            ->post('/attendance/' . $attendance->id, [
+            ->from('/attendance/'.$attendance->id)
+            ->post('/attendance/'.$attendance->id, [
                 'new_clock_in' => '09:00',
                 'new_clock_out' => '18:00',
                 'new_break_in' => ['08:00'],
@@ -107,8 +107,8 @@ class AttendanceCorrectionValidationTest extends TestCase
         $user = $attendance->user;
 
         $response = $this->actingAs($user)
-            ->from('/attendance/' . $attendance->id)
-            ->post('/attendance/' . $attendance->id, [
+            ->from('/attendance/'.$attendance->id)
+            ->post('/attendance/'.$attendance->id, [
                 'new_clock_in' => '09:00',
                 'new_clock_out' => '18:00',
                 'new_break_in' => ['19:00'],
@@ -132,8 +132,8 @@ class AttendanceCorrectionValidationTest extends TestCase
         $user = $attendance->user;
 
         $response = $this->actingAs($user)
-            ->from('/attendance/' . $attendance->id)
-            ->post('/attendance/' . $attendance->id, [
+            ->from('/attendance/'.$attendance->id)
+            ->post('/attendance/'.$attendance->id, [
                 'new_clock_in' => '09:00',
                 'new_clock_out' => '18:00',
                 'new_break_in' => ['17:00'],

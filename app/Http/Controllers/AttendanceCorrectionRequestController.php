@@ -35,6 +35,7 @@ class AttendanceCorrectionRequestController extends Controller
             'formattedApplications'
         ));
     }
+
     public function show(Request $request, int $id)
     {
         $application = Correction::whereHas('attendance', function ($query) use ($request) {

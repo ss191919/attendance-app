@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Attendance;
+use App\Models\BreakTime;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
@@ -141,4 +142,43 @@ class AttendanceListTest extends TestCase
         }
     }
 
+    /**
+     * 複数回の休憩時間が合算され、勤怠一覧に表示されること
+     */
+    public function test_displays_total_break_time(): void
+    {
+        Carbon::setTestNow('2026-10-17 09:00:00');
+
+        try {
+            $user = User::factory()->create();
+
+            $attendance = Attendance::create([
+                'user_id' => $user->id,
+                'work_date' => '2026-10-11',
+                'clock_in_at' => '2026-10-11 09:00:00',
+                'clock_out_at' => '2026-10-11 18:00:00',
+            ]);
+
+            BreakTime::create([
+                'attendance_id' => $attendance->id,
+                'break_start_at' => '2026-10-11 12:00:00',
+                'break_end_at' => '2026-10-11 12:30:00',
+            ]);
+
+            BreakTime::create([
+                'attendance_id' => $attendance->id,
+                'break_start_at' => '2026-10-11 15:00:00',
+                'break_end_at' => '2026-10-11 15:15:00',
+            ]);
+
+            $response = $this->actingAs($user)
+                ->get('/attendance/list');
+
+            $response->assertOk()
+                ->assertSee('0:45')
+                ->assertSee('8:15');
+        } finally {
+            Carbon::setTestNow();
+        }
+    }
 }

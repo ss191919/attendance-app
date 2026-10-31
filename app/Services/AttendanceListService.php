@@ -22,7 +22,7 @@ class AttendanceListService
     public function formatAttendances($attendances, Carbon $date)
     {
         $records = $attendances->keyBy(
-            fn($attendance) => $attendance->work_date->format('Y-m-d')
+            fn ($attendance) => $attendance->work_date->format('Y-m-d')
         );
 
         $formatted = collect();

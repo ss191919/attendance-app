@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\AttendanceCorrectionRequest as Correction;
-use Illuminate\Support\Fluent;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Fluent;
 
 class AdminAttendanceCorrectionRequestController extends Controller
 {
@@ -15,7 +15,7 @@ class AdminAttendanceCorrectionRequestController extends Controller
             ->latest()
             ->get()
             ->map(function ($application) {
-                return new Fluent( [
+                return new Fluent([
                     'id' => $application->id,
                     'approval_status' => $application->status === Correction::STATUS_PENDING
                         ? '承認待ち'
@@ -31,6 +31,7 @@ class AdminAttendanceCorrectionRequestController extends Controller
 
         return view('admin.admin-application-list', compact('applications'));
     }
+
     public function show(int $id)
     {
         $correction = Correction::with([
@@ -65,6 +66,7 @@ class AdminAttendanceCorrectionRequestController extends Controller
             'user'
         ));
     }
+
     /**
      * 勤怠修正申請を承認する
      */

@@ -12,6 +12,7 @@ use Tests\TestCase;
 class BreakTimeValidationTest extends TestCase
 {
     use RefreshDatabase;
+
     /**
      * 休憩中に再度休憩開始しても記録が増えないこと
      */
@@ -50,6 +51,7 @@ class BreakTimeValidationTest extends TestCase
             Carbon::setTestNow();
         }
     }
+
     /**
      * 休憩終了後に再度休憩終了しても時刻が変更されないこと
      */

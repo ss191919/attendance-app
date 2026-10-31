@@ -32,7 +32,7 @@ class AttendanceCorrectionTest extends TestCase
         $user = $attendance->user;
 
         $response = $this->actingAs($user)
-            ->post('/attendance/' . $attendance->id, [
+            ->post('/attendance/'.$attendance->id, [
                 'new_clock_in' => '09:30',
                 'new_clock_out' => '18:30',
                 'new_break_in' => ['12:00'],
@@ -81,7 +81,7 @@ class AttendanceCorrectionTest extends TestCase
         ]);
 
         $response = $this->actingAs($user)
-            ->get('/attendance/' . $attendance->id);
+            ->get('/attendance/'.$attendance->id);
 
         $response->assertOk();
         $response->assertSee('承認待ちのため修正できません');
@@ -104,7 +104,7 @@ class AttendanceCorrectionTest extends TestCase
         ]);
 
         $response = $this->actingAs($user)
-            ->post('/attendance/' . $attendance->id, [
+            ->post('/attendance/'.$attendance->id, [
                 'new_clock_in' => '10:00',
                 'new_clock_out' => '19:00',
                 'new_break_in' => [],
@@ -123,6 +123,7 @@ class AttendanceCorrectionTest extends TestCase
             'note' => '2回目の修正申請',
         ]);
     }
+
     /**
      * 他ユーザーの勤怠に修正申請できないこと
      */
@@ -134,7 +135,7 @@ class AttendanceCorrectionTest extends TestCase
         $otherUser = User::factory()->create();
 
         $response = $this->actingAs($otherUser)
-            ->post('/attendance/' . $attendance->id, [
+            ->post('/attendance/'.$attendance->id, [
                 'new_clock_in' => '09:30',
                 'new_clock_out' => '18:30',
                 'new_break_in' => [],

@@ -12,10 +12,10 @@ use Tests\TestCase;
 class BreakTimeDisplayTest extends TestCase
 {
     use RefreshDatabase;
-    
+
     /**
-      * 休憩開始後にステータスとボタン表示が切り替わること
-      */
+     * 休憩開始後にステータスとボタン表示が切り替わること
+     */
     public function test_break_start_changes_status_and_buttons(): void
     {
         Carbon::setTestNow('2026-10-11 12:00:00');

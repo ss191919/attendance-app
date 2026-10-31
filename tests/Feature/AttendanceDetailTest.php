@@ -28,7 +28,7 @@ class AttendanceDetailTest extends TestCase
         ]);
 
         $response = $this->actingAs($user)
-            ->get('/attendance/' . $attendance->id);
+            ->get('/attendance/'.$attendance->id);
 
         $response->assertOk()
             ->assertSee('テストユーザー');
@@ -49,7 +49,7 @@ class AttendanceDetailTest extends TestCase
         ]);
 
         $response = $this->actingAs($user)
-            ->get('/attendance/' . $attendance->id);
+            ->get('/attendance/'.$attendance->id);
 
         $response->assertOk()
             ->assertSee('2026年')
@@ -71,7 +71,7 @@ class AttendanceDetailTest extends TestCase
         ]);
 
         $response = $this->actingAs($user)
-            ->get('/attendance/' . $attendance->id);
+            ->get('/attendance/'.$attendance->id);
 
         $response->assertOk()
             ->assertSee('value="08:30"', false)
@@ -103,7 +103,7 @@ class AttendanceDetailTest extends TestCase
         ]);
 
         $response = $this->actingAs($user)
-            ->get('/attendance/' . $attendance->id);
+            ->get('/attendance/'.$attendance->id);
 
         $response->assertOk()
             ->assertSee('value="12:00"', false)
@@ -111,6 +111,7 @@ class AttendanceDetailTest extends TestCase
             ->assertSee('value="15:00"', false)
             ->assertSee('value="15:15"', false);
     }
+
     /**
      * 他ユーザーの勤怠詳細にはアクセスできないこと
      */
@@ -127,7 +128,7 @@ class AttendanceDetailTest extends TestCase
         ]);
 
         $response = $this->actingAs($user)
-            ->get('/attendance/' . $attendance->id);
+            ->get('/attendance/'.$attendance->id);
 
         $response->assertNotFound();
     }

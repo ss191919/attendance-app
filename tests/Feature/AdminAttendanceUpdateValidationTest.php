@@ -33,8 +33,8 @@ class AdminAttendanceUpdateValidationTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->from('/attendance/' . $attendance->id)
-            ->post('/attendance/' . $attendance->id, [
+            ->from('/attendance/'.$attendance->id)
+            ->post('/attendance/'.$attendance->id, [
                 'new_clock_in' => '18:01',
                 'new_clock_out' => '18:00',
                 'new_break_in' => [],
@@ -42,7 +42,7 @@ class AdminAttendanceUpdateValidationTest extends TestCase
                 'comment' => '修正テスト',
             ]);
 
-        $response->assertRedirect('/attendance/' . $attendance->id)
+        $response->assertRedirect('/attendance/'.$attendance->id)
             ->assertSessionHasErrors(['new_clock_in']);
 
         $this->assertDatabaseHas('attendances', [
@@ -52,6 +52,7 @@ class AdminAttendanceUpdateValidationTest extends TestCase
             'note' => '修正前',
         ]);
     }
+
     /**
      * 休憩開始時刻が退勤時刻より後の場合は修正できないこと
      */
@@ -74,8 +75,8 @@ class AdminAttendanceUpdateValidationTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->from('/attendance/' . $attendance->id)
-            ->post('/attendance/' . $attendance->id, [
+            ->from('/attendance/'.$attendance->id)
+            ->post('/attendance/'.$attendance->id, [
                 'new_clock_in' => '09:00',
                 'new_clock_out' => '18:00',
                 'new_break_in' => ['18:01'],
@@ -83,7 +84,7 @@ class AdminAttendanceUpdateValidationTest extends TestCase
                 'comment' => '修正テスト',
             ]);
 
-        $response->assertRedirect('/attendance/' . $attendance->id)
+        $response->assertRedirect('/attendance/'.$attendance->id)
             ->assertSessionHasErrors(['new_break_in.0']);
 
         $this->assertDatabaseHas('attendances', [
@@ -95,6 +96,7 @@ class AdminAttendanceUpdateValidationTest extends TestCase
 
         $this->assertDatabaseCount('break_times', 0);
     }
+
     /**
      * 休憩終了時刻が退勤時刻より後の場合は修正できないこと
      */
@@ -117,8 +119,8 @@ class AdminAttendanceUpdateValidationTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->from('/attendance/' . $attendance->id)
-            ->post('/attendance/' . $attendance->id, [
+            ->from('/attendance/'.$attendance->id)
+            ->post('/attendance/'.$attendance->id, [
                 'new_clock_in' => '09:00',
                 'new_clock_out' => '18:00',
                 'new_break_in' => ['12:00'],
@@ -126,7 +128,7 @@ class AdminAttendanceUpdateValidationTest extends TestCase
                 'comment' => '修正テスト',
             ]);
 
-        $response->assertRedirect('/attendance/' . $attendance->id)
+        $response->assertRedirect('/attendance/'.$attendance->id)
             ->assertSessionHasErrors(['new_break_out.0']);
 
         $this->assertDatabaseHas('attendances', [
@@ -138,6 +140,7 @@ class AdminAttendanceUpdateValidationTest extends TestCase
 
         $this->assertDatabaseCount('break_times', 0);
     }
+
     /**
      * 備考が未入力の場合は修正できないこと
      */
@@ -160,8 +163,8 @@ class AdminAttendanceUpdateValidationTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->from('/attendance/' . $attendance->id)
-            ->post('/attendance/' . $attendance->id, [
+            ->from('/attendance/'.$attendance->id)
+            ->post('/attendance/'.$attendance->id, [
                 'new_clock_in' => '09:00',
                 'new_clock_out' => '18:00',
                 'new_break_in' => [],
@@ -169,7 +172,7 @@ class AdminAttendanceUpdateValidationTest extends TestCase
                 'comment' => '',
             ]);
 
-        $response->assertRedirect('/attendance/' . $attendance->id)
+        $response->assertRedirect('/attendance/'.$attendance->id)
             ->assertSessionHasErrors(['comment']);
 
         $this->assertDatabaseHas('attendances', [

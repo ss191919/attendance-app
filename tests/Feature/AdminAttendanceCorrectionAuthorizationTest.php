@@ -35,7 +35,7 @@ class AdminAttendanceCorrectionAuthorizationTest extends TestCase
         ]);
 
         $response = $this->actingAs($user)
-            ->post('/stamp_correction_request/approve/' . $correction->id);
+            ->post('/stamp_correction_request/approve/'.$correction->id);
 
         $response->assertStatus(403);
 
@@ -50,6 +50,7 @@ class AdminAttendanceCorrectionAuthorizationTest extends TestCase
             'clock_out_at' => '2026-10-13 18:00:00',
         ]);
     }
+
     /** @test */
     public function 未ログインユーザーは修正申請を承認できない()
     {
@@ -73,7 +74,7 @@ class AdminAttendanceCorrectionAuthorizationTest extends TestCase
         ]);
 
         $response = $this->post(
-            '/stamp_correction_request/approve/' . $correction->id
+            '/stamp_correction_request/approve/'.$correction->id
         );
 
         $response->assertRedirect('/login');
@@ -89,6 +90,7 @@ class AdminAttendanceCorrectionAuthorizationTest extends TestCase
             'clock_out_at' => '2026-10-14 18:00:00',
         ]);
     }
+
     /** @test */
     public function 一般ユーザーには一般用の修正申請一覧が表示される()
     {
@@ -102,6 +104,7 @@ class AdminAttendanceCorrectionAuthorizationTest extends TestCase
         $response->assertStatus(200);
         $response->assertViewIs('user.user-application-list');
     }
+
     /** @test */
     public function 一般ユーザーは修正申請の承認詳細画面を閲覧できない()
     {
@@ -114,6 +117,7 @@ class AdminAttendanceCorrectionAuthorizationTest extends TestCase
 
         $response->assertForbidden();
     }
+
     /** @test */
     public function 未ログインユーザーは修正申請の承認詳細画面を閲覧できない()
     {

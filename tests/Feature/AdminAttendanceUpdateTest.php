@@ -33,7 +33,7 @@ class AdminAttendanceUpdateTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->post('/attendance/' . $attendance->id, [
+            ->post('/attendance/'.$attendance->id, [
                 'new_clock_in' => '08:30',
                 'new_clock_out' => '17:30',
                 'new_break_in' => [],
@@ -41,7 +41,7 @@ class AdminAttendanceUpdateTest extends TestCase
                 'comment' => '管理者による修正',
             ]);
 
-        $response->assertRedirect('/attendance/' . $attendance->id);
+        $response->assertRedirect('/attendance/'.$attendance->id);
 
         $this->assertDatabaseHas('attendances', [
             'id' => $attendance->id,
@@ -51,6 +51,7 @@ class AdminAttendanceUpdateTest extends TestCase
             'note' => '管理者による修正',
         ]);
     }
+
     /**
      * 管理者が休憩時間を修正できること
      */
@@ -78,7 +79,7 @@ class AdminAttendanceUpdateTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->post('/attendance/' . $attendance->id, [
+            ->post('/attendance/'.$attendance->id, [
                 'new_clock_in' => '09:00',
                 'new_clock_out' => '18:00',
                 'new_break_in' => ['12:15'],
@@ -86,7 +87,7 @@ class AdminAttendanceUpdateTest extends TestCase
                 'comment' => '休憩時間を修正',
             ]);
 
-        $response->assertRedirect('/attendance/' . $attendance->id);
+        $response->assertRedirect('/attendance/'.$attendance->id);
 
         $this->assertDatabaseHas('break_times', [
             'attendance_id' => $attendance->id,
@@ -100,6 +101,7 @@ class AdminAttendanceUpdateTest extends TestCase
             'break_end_at' => '2026-10-17 13:00:00',
         ]);
     }
+
     /**
      * 管理者の修正内容が一般ユーザーの勤怠詳細にも反映されること
      */
@@ -122,17 +124,17 @@ class AdminAttendanceUpdateTest extends TestCase
         ]);
 
         $this->actingAs($admin)
-            ->post('/attendance/' . $attendance->id, [
+            ->post('/attendance/'.$attendance->id, [
                 'new_clock_in' => '08:30',
                 'new_clock_out' => '17:30',
                 'new_break_in' => [],
                 'new_break_out' => [],
                 'comment' => '管理者による修正',
             ])
-            ->assertRedirect('/attendance/' . $attendance->id);
+            ->assertRedirect('/attendance/'.$attendance->id);
 
         $response = $this->actingAs($staff)
-            ->get('/attendance/' . $attendance->id);
+            ->get('/attendance/'.$attendance->id);
 
         $response->assertOk()
             ->assertSee('value="08:30"', false)

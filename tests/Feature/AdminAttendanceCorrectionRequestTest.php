@@ -26,6 +26,7 @@ class AdminAttendanceCorrectionRequestTest extends TestCase
         $response->assertViewIs('admin.admin-application-list');
         $response->assertSee('申請一覧');
     }
+
     /** @test */
     public function 管理者は承認待ちの修正申請を一覧で確認できる()
     {
@@ -61,9 +62,10 @@ class AdminAttendanceCorrectionRequestTest extends TestCase
         $response->assertSee('出勤時刻の修正申請');
         $response->assertSee('承認待ち');
         $response->assertSee(
-            '/stamp_correction_request/approve/' . $correction->id
+            '/stamp_correction_request/approve/'.$correction->id
         );
     }
+
     /** @test */
     public function 管理者は承認済みの修正申請を一覧で確認できる()
     {
@@ -99,9 +101,10 @@ class AdminAttendanceCorrectionRequestTest extends TestCase
         $response->assertSee('退勤時刻の修正申請');
         $response->assertSee('承認済み');
         $response->assertSee(
-            '/stamp_correction_request/approve/' . $correction->id
+            '/stamp_correction_request/approve/'.$correction->id
         );
     }
+
     /** @test */
     public function 管理者は修正申請の詳細内容を確認できる()
     {
@@ -130,7 +133,7 @@ class AdminAttendanceCorrectionRequestTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->get('/stamp_correction_request/approve/' . $correction->id);
+            ->get('/stamp_correction_request/approve/'.$correction->id);
 
         $response->assertStatus(200);
         $response->assertViewIs('admin.admin-application-detail');
@@ -139,6 +142,7 @@ class AdminAttendanceCorrectionRequestTest extends TestCase
         $response->assertSee('18:30');
         $response->assertSee('打刻時刻の修正');
     }
+
     /** @test */
     public function 管理者は複数ユーザーの承認待ち申請を確認できる()
     {
@@ -163,7 +167,7 @@ class AdminAttendanceCorrectionRequestTest extends TestCase
                 'attendance_id' => $attendance->id,
                 'requested_clock_in_at' => '2026-10-15 09:30:00',
                 'requested_clock_out_at' => '2026-10-15 18:30:00',
-                'note' => '申請理由' . ($index + 1),
+                'note' => '申請理由'.($index + 1),
                 'status' => AttendanceCorrectionRequest::STATUS_PENDING,
             ]);
         }
