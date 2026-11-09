@@ -13,13 +13,22 @@ class AttendanceDetailService
             ->findOrFail($attendanceId);
     }
 
-    public function formatAttendance(Attendance $attendance): array
-    {
-        $pendingApplication = $attendance->correctionRequests()
-            ->where('status', 'pending')
-            ->first();
+    public function formatAttendance(
+        Attendance $attendance,
+        bool $showPendingApplication = true
+    ): array {
+        $pendingApplication = $showPendingApplication
+            ? $attendance->correctionRequests()
+                ->with('breakCorrectionRequests')
+                ->where('status', 'pending')
+                ->first()
+            : null;
 
-        $breaks = $attendance->breakTimes
+        $breakTimes = $pendingApplication
+            ? $pendingApplication->breakCorrectionRequests
+            : $attendance->breakTimes;
+
+        $breaks = $breakTimes
             ->sortBy('break_start_at')
             ->map(function ($breakTime) {
                 return [
@@ -34,10 +43,20 @@ class AttendanceDetailService
             'id' => $attendance->id,
             'year' => $attendance->work_date->format('Y年'),
             'date' => $attendance->work_date->format('n月j日'),
-            'clock_in' => $attendance->clock_in_at?->format('H:i') ?? '',
-            'clock_out' => $attendance->clock_out_at?->format('H:i') ?? '',
+            'clock_in' => $pendingApplication
+                ? ($pendingApplication->requested_clock_in_at?->format('H:i') ?? '')
+                : ($attendance->clock_in_at?->format('H:i') ?? ''),
+
+            'clock_out' => $pendingApplication
+                ? ($pendingApplication->requested_clock_out_at?->format('H:i') ?? '')
+                : ($attendance->clock_out_at?->format('H:i') ?? ''),
+
             'breaks' => $breaks,
-            'comment' => $attendance->note ?? '',
+
+            'comment' => $pendingApplication
+                ? ($pendingApplication->note ?? '')
+                : ($attendance->note ?? ''),
+
             'application' => $pendingApplication,
         ];
     }

@@ -143,7 +143,10 @@ class AttendanceController extends Controller
             $attendance = Attendance::with(['user', 'breakTimes'])
                 ->findOrFail($id);
 
-            $attendanceRecord = $service->formatAttendance($attendance);
+            $attendanceRecord = $service->formatAttendance(
+                $attendance,
+                false
+            );
             $user = $attendance->user;
 
             return view(

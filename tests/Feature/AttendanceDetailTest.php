@@ -132,4 +132,50 @@ class AttendanceDetailTest extends TestCase
 
         $response->assertNotFound();
     }
+
+    /**
+     * 承認待ちの場合は修正申請した時刻・休憩・備考を表示すること
+     */
+    public function test_displays_pending_correction_request_values(): void
+    {
+        $user = User::factory()->create();
+
+        $attendance = Attendance::create([
+            'user_id' => $user->id,
+            'work_date' => '2026-10-17',
+            'clock_in_at' => '2026-10-17 09:00:00',
+            'clock_out_at' => '2026-10-17 18:00:00',
+            'note' => '修正前の備考',
+        ]);
+
+        $attendance->breakTimes()->create([
+            'break_start_at' => '2026-10-17 12:00:00',
+            'break_end_at' => '2026-10-17 13:00:00',
+        ]);
+
+        $application = $attendance->correctionRequests()->create([
+            'requested_clock_in_at' => '2026-10-17 09:30:00',
+            'requested_clock_out_at' => '2026-10-17 18:30:00',
+            'note' => '修正テスト',
+            'status' => 'pending',
+        ]);
+
+        $application->breakCorrectionRequests()->create([
+            'break_start_at' => '2026-10-17 12:15:00',
+            'break_end_at' => '2026-10-17 13:15:00',
+        ]);
+
+        $response = $this->actingAs($user)
+            ->get('/attendance/'.$attendance->id);
+
+        $response->assertOk()
+            ->assertSee('value="09:30"', false)
+            ->assertSee('value="18:30"', false)
+            ->assertSee('value="12:15"', false)
+            ->assertSee('value="13:15"', false)
+            ->assertSee('value="修正テスト"', false)
+            ->assertSee('承認待ちのため修正できません')
+            ->assertDontSee('value="修正前の備考"', false)
+            ->assertDontSee('type="submit"', false);
+    }
 }
