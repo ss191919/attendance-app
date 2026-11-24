@@ -12,7 +12,7 @@ class AttendanceSeeder extends Seeder
 {
     public function run(): void
     {
-        $users = User::all();
+        $users = User::where('admin_status', false)->get();
         $startDate = Carbon::today()->startOfMonth()->subMonth();
         $endDate = Carbon::yesterday();
 
