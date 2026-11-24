@@ -46,7 +46,7 @@ class AttendanceCorrectionController extends Controller
             foreach ($breakIns as $index => $breakIn) {
                 $breakOut = $breakOuts[$index] ?? null;
 
-                // 開始・終了が両方空欄の休憩行は保存しない
+                // 開始・終了のどちらかが空欄の休憩行は保存しない
                 if (! $breakIn || ! $breakOut) {
                     continue;
                 }
