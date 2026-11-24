@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Attendance;
+use App\Models\AttendanceCorrectionRequest;
 
 class AttendanceDetailService
 {
@@ -20,7 +21,7 @@ class AttendanceDetailService
         $pendingApplication = $showPendingApplication
             ? $attendance->correctionRequests()
                 ->with('breakCorrectionRequests')
-                ->where('status', 'pending')
+                ->where('status', AttendanceCorrectionRequest::STATUS_PENDING)
                 ->first()
             : null;
 
