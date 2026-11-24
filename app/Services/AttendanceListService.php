@@ -7,6 +7,10 @@ use Carbon\Carbon;
 
 class AttendanceListService
 {
+    public function __construct(
+        private AttendanceTimeService $attendanceTimeService
+    ) {}
+
     public function getMonthlyAttendances(int $userId, Carbon $date)
     {
         return Attendance::with('breakTimes')
@@ -32,25 +36,17 @@ class AttendanceListService
             $day->lte($date->copy()->endOfMonth());
             $day->addDay()
         ) {
-
             $attendance = $records->get($day->format('Y-m-d'));
 
             $breakMinutes = 0;
             $totalMinutes = null;
 
             if ($attendance) {
-                foreach ($attendance->breakTimes as $breakTime) {
-                    if ($breakTime->break_start_at && $breakTime->break_end_at) {
-                        $breakMinutes += $breakTime->break_start_at
-                            ->diffInMinutes($breakTime->break_end_at);
-                    }
-                }
+                $breakMinutes = $this->attendanceTimeService
+                    ->calculateBreakMinutes($attendance);
 
-                if ($attendance->clock_in_at && $attendance->clock_out_at) {
-                    $totalMinutes = $attendance->clock_in_at
-                        ->diffInMinutes($attendance->clock_out_at)
-                        - $breakMinutes;
-                }
+                $totalMinutes = $this->attendanceTimeService
+                    ->calculateWorkingMinutes($attendance, $breakMinutes);
             }
 
             $formatted->push([
@@ -59,10 +55,10 @@ class AttendanceListService
                 'clock_in' => $attendance?->clock_in_at?->format('H:i') ?? '',
                 'clock_out' => $attendance?->clock_out_at?->format('H:i') ?? '',
                 'total_break_time' => $breakMinutes > 0
-                    ? sprintf('%d:%02d', intdiv($breakMinutes, 60), $breakMinutes % 60)
+                    ? $this->attendanceTimeService->formatMinutes($breakMinutes)
                     : '',
                 'total_time' => $totalMinutes !== null
-                    ? sprintf('%d:%02d', intdiv($totalMinutes, 60), $totalMinutes % 60)
+                    ? $this->attendanceTimeService->formatMinutes($totalMinutes)
                     : '',
             ]);
         }
