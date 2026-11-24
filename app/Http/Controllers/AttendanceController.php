@@ -60,49 +60,35 @@ class AttendanceController extends Controller
                     'clock_in_at' => $today,
                 ]);
             }
+
+            return redirect()->route('attendance.index');
         }
 
-        if ($request->action === 'break_in') {
-            if ($attendance && $attendance->clock_out_at === null) {
-                $isOnBreak = $attendance->breakTimes()
-                    ->whereNull('break_end_at')
-                    ->exists();
-
-                if (! $isOnBreak) {
-                    BreakTime::create([
-                        'attendance_id' => $attendance->id,
-                        'break_start_at' => $today,
-                    ]);
-                }
-            }
+        if (! $attendance || $attendance->clock_out_at !== null) {
+            return redirect()->route('attendance.index');
         }
 
-        if ($request->action === 'break_out') {
-            if ($attendance && $attendance->clock_out_at === null) {
-                $breakTime = $attendance->breakTimes()
-                    ->whereNull('break_end_at')
-                    ->first();
+        $breakTime = $attendance->breakTimes()
+            ->whereNull('break_end_at')
+            ->first();
 
-                if ($breakTime) {
-                    $breakTime->update([
-                        'break_end_at' => $today,
-                    ]);
-                }
-            }
+        if ($request->action === 'break_in' && ! $breakTime) {
+            BreakTime::create([
+                'attendance_id' => $attendance->id,
+                'break_start_at' => $today,
+            ]);
         }
 
-        if ($request->action === 'clock_out') {
-            if ($attendance && $attendance->clock_out_at === null) {
-                $isOnBreak = $attendance->breakTimes()
-                    ->whereNull('break_end_at')
-                    ->exists();
+        if ($request->action === 'break_out' && $breakTime) {
+            $breakTime->update([
+                'break_end_at' => $today,
+            ]);
+        }
 
-                if (! $isOnBreak) {
-                    $attendance->update([
-                        'clock_out_at' => $today,
-                    ]);
-                }
-            }
+        if ($request->action === 'clock_out' && ! $breakTime) {
+            $attendance->update([
+                'clock_out_at' => $today,
+            ]);
         }
 
         return redirect()->route('attendance.index');
