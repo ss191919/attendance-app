@@ -12,8 +12,7 @@ class AdminAttendanceListTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
-    public function 管理者は日次勤怠一覧を閲覧できる()
+    public function test_admin_can_view_daily_attendance_list(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -27,8 +26,7 @@ class AdminAttendanceListTest extends TestCase
         $response->assertSee('2026年10月07日の勤怠');
     }
 
-    /** @test */
-    public function 管理者はスタッフの勤怠情報を閲覧できる()
+    public function test_admin_can_view_staff_attendance(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -55,8 +53,7 @@ class AdminAttendanceListTest extends TestCase
         $response->assertSee('18:00');
     }
 
-    /** @test */
-    public function 管理者は休憩時間と合計勤務時間を確認できる()
+    public function test_admin_can_view_break_and_working_times(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -92,8 +89,7 @@ class AdminAttendanceListTest extends TestCase
         });
     }
 
-    /** @test */
-    public function 指定日以外の勤怠データは表示されない()
+    public function test_does_not_display_attendance_from_other_dates(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -127,8 +123,7 @@ class AdminAttendanceListTest extends TestCase
         $response->assertDontSee('10:00');
     }
 
-    /** @test */
-    public function 管理者は前日と翌日へ切り替えられる()
+    public function test_displays_previous_and_next_day_links(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -146,8 +141,7 @@ class AdminAttendanceListTest extends TestCase
         $response->assertSee('date=2026-10-08');
     }
 
-    /** @test */
-    public function 一般ユーザーは管理者日次勤怠一覧にアクセスできない()
+    public function test_general_user_cannot_access_admin_attendance_list(): void
     {
         $user = User::factory()->create([
             'admin_status' => false,
@@ -159,8 +153,7 @@ class AdminAttendanceListTest extends TestCase
         $response->assertStatus(403);
     }
 
-    /** @test */
-    public function 未ログインユーザーは管理者日次勤怠一覧にアクセスできない()
+    public function test_guest_is_redirected_from_admin_attendance_list(): void
     {
         $response = $this->get('/admin/attendance/list');
 
