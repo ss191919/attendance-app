@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Attendance;
+use App\Models\AttendanceCorrectionRequest;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -49,7 +50,7 @@ class AttendanceCorrectionTest extends TestCase
             'requested_clock_in_at' => '2026-10-17 09:30:00',
             'requested_clock_out_at' => '2026-10-17 18:30:00',
             'note' => '出勤時間を修正します',
-            'status' => 'pending',
+            'status' => AttendanceCorrectionRequest::STATUS_PENDING,
         ]);
 
         $this->assertDatabaseHas('break_correction_requests', [
@@ -77,7 +78,7 @@ class AttendanceCorrectionTest extends TestCase
             'requested_clock_in_at' => '2026-10-17 09:30:00',
             'requested_clock_out_at' => '2026-10-17 18:30:00',
             'note' => '出勤時間の修正',
-            'status' => 'pending',
+            'status' => AttendanceCorrectionRequest::STATUS_PENDING,
         ]);
 
         $response = $this->actingAs($user)
@@ -100,7 +101,7 @@ class AttendanceCorrectionTest extends TestCase
             'requested_clock_in_at' => '2026-10-17 09:30:00',
             'requested_clock_out_at' => '2026-10-17 18:30:00',
             'note' => '最初の修正申請',
-            'status' => 'pending',
+            'status' => AttendanceCorrectionRequest::STATUS_PENDING,
         ]);
 
         $response = $this->actingAs($user)
