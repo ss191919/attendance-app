@@ -54,9 +54,9 @@ class AttendanceAuthenticationTest extends TestCase
     public function test_guest_cannot_submit_attendance_correction(): void
     {
         $response = $this->post('/attendance/1', [
-            'requested_clock_in_at' => '09:00',
-            'requested_clock_out_at' => '18:00',
-            'note' => '勤怠時間の修正',
+            'new_clock_in' => '09:00',
+            'new_clock_out' => '18:00',
+            'comment' => '勤怠時間の修正',
         ]);
 
         $response->assertRedirect('/login');
