@@ -13,9 +13,9 @@ class AdminStaffAttendanceListAdditionalTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * スタッフ別月次勤怠一覧に休憩時間が表示されること
+     * スタッフ別月次勤怠一覧に休憩時間と実働時間が表示されること
      */
-    public function test_admin_can_view_staff_total_break_time(): void
+    public function test_admin_can_view_staff_break_and_working_times(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -44,6 +44,14 @@ class AdminStaffAttendanceListAdditionalTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('1:00');
         $response->assertSee('8:00');
+
+        $response->assertViewHas('formattedAttendanceRecords', function ($records) use ($attendance) {
+            $record = $records->firstWhere('id', $attendance->id);
+
+            return $record !== null
+                && $record['total_break_time'] === '1:00'
+                && $record['total_time'] === '8:00';
+        });
     }
 
     /**
