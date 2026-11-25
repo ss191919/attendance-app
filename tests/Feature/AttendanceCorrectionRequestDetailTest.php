@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Attendance;
+use App\Models\AttendanceCorrectionRequest;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -11,7 +12,7 @@ class AttendanceCorrectionRequestDetailTest extends TestCase
 {
     use RefreshDatabase;
 
-    private function createTestCorrectionRequest(User $user, string $status)
+    private function createTestCorrectionRequest(User $user, string $status): AttendanceCorrectionRequest
     {
         $attendance = Attendance::create([
             'user_id' => $user->id,
@@ -34,7 +35,7 @@ class AttendanceCorrectionRequestDetailTest extends TestCase
     public function test_pending_application_disables_editing(): void
     {
         $user = User::factory()->create();
-        $application = $this->createTestCorrectionRequest($user, 'pending');
+        $application = $this->createTestCorrectionRequest($user, AttendanceCorrectionRequest::STATUS_PENDING);
 
         $response = $this->actingAs($user)
             ->get('/application/'.$application->id);
@@ -58,7 +59,7 @@ class AttendanceCorrectionRequestDetailTest extends TestCase
     public function test_approved_application_displays_normal_detail(): void
     {
         $user = User::factory()->create();
-        $application = $this->createTestCorrectionRequest($user, 'approved');
+        $application = $this->createTestCorrectionRequest($user, AttendanceCorrectionRequest::STATUS_APPROVED);
 
         $response = $this->actingAs($user)
             ->get('/application/'.$application->id);
@@ -84,7 +85,7 @@ class AttendanceCorrectionRequestDetailTest extends TestCase
         $user = User::factory()->create();
         $otherUser = User::factory()->create();
 
-        $application = $this->createTestCorrectionRequest($otherUser, 'pending');
+        $application = $this->createTestCorrectionRequest($otherUser, AttendanceCorrectionRequest::STATUS_PENDING);
 
         $response = $this->actingAs($user)
             ->get('/application/'.$application->id);
