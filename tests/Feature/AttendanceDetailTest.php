@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Attendance;
+use App\Models\AttendanceCorrectionRequest;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -157,7 +158,7 @@ class AttendanceDetailTest extends TestCase
             'requested_clock_in_at' => '2026-10-17 09:30:00',
             'requested_clock_out_at' => '2026-10-17 18:30:00',
             'note' => '修正テスト',
-            'status' => 'pending',
+            'status' => AttendanceCorrectionRequest::STATUS_PENDING,
         ]);
 
         $application->breakCorrectionRequests()->create([
