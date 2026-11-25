@@ -56,6 +56,7 @@ class AdminAttendanceUpdateAdditionalValidationTest extends TestCase
 
         $this->assertDatabaseCount('break_times', 0);
     }
+
     /**
      * 休憩終了時刻が休憩開始時刻より前の場合は修正できないこと
      */
@@ -78,8 +79,8 @@ class AdminAttendanceUpdateAdditionalValidationTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin)
-            ->from('/attendance/' . $attendance->id)
-            ->post('/attendance/' . $attendance->id, [
+            ->from('/attendance/'.$attendance->id)
+            ->post('/attendance/'.$attendance->id, [
                 'new_clock_in' => '09:00',
                 'new_clock_out' => '18:00',
                 'new_break_in' => ['13:00'],
@@ -87,7 +88,7 @@ class AdminAttendanceUpdateAdditionalValidationTest extends TestCase
                 'comment' => '休憩時間の修正',
             ]);
 
-        $response->assertRedirect('/attendance/' . $attendance->id)
+        $response->assertRedirect('/attendance/'.$attendance->id)
             ->assertSessionHasErrors([
                 'new_break_out.0' => '休憩時間もしくは退勤時間が不適切な値です',
             ]);
