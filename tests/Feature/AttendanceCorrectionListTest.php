@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Attendance;
+use App\Models\AttendanceCorrectionRequest;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -29,7 +30,7 @@ class AttendanceCorrectionListTest extends TestCase
             'requested_clock_in_at' => '2026-10-17 09:30:00',
             'requested_clock_out_at' => '2026-10-17 18:30:00',
             'note' => '出勤時刻の修正申請',
-            'status' => 'pending',
+            'status' => AttendanceCorrectionRequest::STATUS_PENDING,
         ]);
 
         $response = $this->actingAs($user)
@@ -58,7 +59,7 @@ class AttendanceCorrectionListTest extends TestCase
             'requested_clock_in_at' => '2026-10-17 09:30:00',
             'requested_clock_out_at' => '2026-10-17 18:30:00',
             'note' => '退勤時刻の修正申請',
-            'status' => 'approved',
+            'status' => AttendanceCorrectionRequest::STATUS_APPROVED,
         ]);
 
         $response = $this->actingAs($user)
@@ -88,7 +89,7 @@ class AttendanceCorrectionListTest extends TestCase
             'requested_clock_in_at' => '2026-10-17 09:30:00',
             'requested_clock_out_at' => '2026-10-17 18:30:00',
             'note' => '他ユーザーの修正申請',
-            'status' => 'pending',
+            'status' => AttendanceCorrectionRequest::STATUS_PENDING,
         ]);
 
         $response = $this->actingAs($user)
@@ -116,14 +117,14 @@ class AttendanceCorrectionListTest extends TestCase
             'requested_clock_in_at' => '2026-10-17 09:30:00',
             'requested_clock_out_at' => '2026-10-17 18:30:00',
             'note' => '承認待ちの申請',
-            'status' => 'pending',
+            'status' => AttendanceCorrectionRequest::STATUS_PENDING,
         ]);
 
         $approved = $attendance->correctionRequests()->create([
             'requested_clock_in_at' => '2026-10-17 10:00:00',
             'requested_clock_out_at' => '2026-10-17 19:00:00',
             'note' => '承認済みの申請',
-            'status' => 'approved',
+            'status' => AttendanceCorrectionRequest::STATUS_APPROVED,
         ]);
 
         $response = $this->actingAs($user)
