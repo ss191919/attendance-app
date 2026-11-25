@@ -11,8 +11,7 @@ class AdminStaffAttendanceListTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
-    public function 管理者はスタッフ別月次勤怠一覧を閲覧できる()
+    public function test_admin_can_view_staff_monthly_attendance_list(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -31,8 +30,7 @@ class AdminStaffAttendanceListTest extends TestCase
         $response->assertSee('テストスタッフさんの勤怠');
     }
 
-    /** @test */
-    public function 対象スタッフの勤怠情報が表示される()
+    public function test_displays_selected_staff_attendance(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -57,8 +55,7 @@ class AdminStaffAttendanceListTest extends TestCase
         $response->assertSee('18:00');
     }
 
-    /** @test */
-    public function 他のスタッフの勤怠情報は表示されない()
+    public function test_does_not_display_other_staff_attendance(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -87,8 +84,7 @@ class AdminStaffAttendanceListTest extends TestCase
         $response->assertDontSee('19:45');
     }
 
-    /** @test */
-    public function 前月と翌月へ切り替えられる()
+    public function test_provides_previous_and_next_month_values(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -107,8 +103,7 @@ class AdminStaffAttendanceListTest extends TestCase
         $response->assertSee('2026/10');
     }
 
-    /** @test */
-    public function test_nonexistent_staff_returns_404()
+    public function test_nonexistent_staff_returns_404(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -120,8 +115,7 @@ class AdminStaffAttendanceListTest extends TestCase
         $response->assertStatus(404);
     }
 
-    /** @test */
-    public function 管理者アカウントの月次勤怠一覧は表示できない()
+    public function test_admin_account_attendance_list_returns_404(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -133,8 +127,7 @@ class AdminStaffAttendanceListTest extends TestCase
         $response->assertStatus(404);
     }
 
-    /** @test */
-    public function 不正な年月指定はバリデーションエラーになる()
+    public function test_invalid_month_returns_validation_error(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -150,8 +143,7 @@ class AdminStaffAttendanceListTest extends TestCase
         $response->assertSessionHasErrors('date');
     }
 
-    /** @test */
-    public function 一般ユーザーはスタッフ別月次勤怠一覧にアクセスできない()
+    public function test_general_user_cannot_access_staff_monthly_attendance_list(): void
     {
         $staff = User::factory()->create([
             'admin_status' => false,
@@ -163,8 +155,7 @@ class AdminStaffAttendanceListTest extends TestCase
         $response->assertStatus(403);
     }
 
-    /** @test */
-    public function 未ログインユーザーはログイン画面へリダイレクトされる()
+    public function test_guest_is_redirected_to_login(): void
     {
         $staff = User::factory()->create([
             'admin_status' => false,
