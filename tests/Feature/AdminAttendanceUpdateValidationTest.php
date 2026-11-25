@@ -43,7 +43,9 @@ class AdminAttendanceUpdateValidationTest extends TestCase
             ]);
 
         $response->assertRedirect('/attendance/'.$attendance->id)
-            ->assertSessionHasErrors(['new_clock_in']);
+            ->assertSessionHasErrors([
+                'new_clock_in' => '出勤時間もしくは退勤時間が不適切な値です',
+            ]);
 
         $this->assertDatabaseHas('attendances', [
             'id' => $attendance->id,
@@ -85,7 +87,9 @@ class AdminAttendanceUpdateValidationTest extends TestCase
             ]);
 
         $response->assertRedirect('/attendance/'.$attendance->id)
-            ->assertSessionHasErrors(['new_break_in.0']);
+            ->assertSessionHasErrors([
+                'new_break_in.0' => '休憩時間が不適切な値です',
+            ]);
 
         $this->assertDatabaseHas('attendances', [
             'id' => $attendance->id,
@@ -129,7 +133,9 @@ class AdminAttendanceUpdateValidationTest extends TestCase
             ]);
 
         $response->assertRedirect('/attendance/'.$attendance->id)
-            ->assertSessionHasErrors(['new_break_out.0']);
+            ->assertSessionHasErrors([
+                'new_break_out.0' => '休憩時間もしくは退勤時間が不適切な値です',
+            ]);
 
         $this->assertDatabaseHas('attendances', [
             'id' => $attendance->id,
@@ -173,7 +179,9 @@ class AdminAttendanceUpdateValidationTest extends TestCase
             ]);
 
         $response->assertRedirect('/attendance/'.$attendance->id)
-            ->assertSessionHasErrors(['comment']);
+            ->assertSessionHasErrors([
+                'comment' => '備考を記入してください',
+            ]);
 
         $this->assertDatabaseHas('attendances', [
             'id' => $attendance->id,
