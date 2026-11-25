@@ -10,8 +10,7 @@ class AdminStaffListTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
-    public function 管理者はスタッフ一覧を閲覧できる()
+    public function test_admin_can_view_staff_list(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -24,8 +23,7 @@ class AdminStaffListTest extends TestCase
         $response->assertViewIs('admin.staff-list');
     }
 
-    /** @test */
-    public function スタッフの名前とメールアドレスが表示される()
+    public function test_displays_staff_names_and_email_addresses(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -45,8 +43,7 @@ class AdminStaffListTest extends TestCase
         $response->assertSee('staff@example.com');
     }
 
-    /** @test */
-    public function 管理者アカウントはスタッフ一覧に表示されない()
+    public function test_admin_accounts_are_not_displayed_in_staff_list(): void
     {
         $admin = User::factory()->create([
             'name' => 'テスト管理者',
@@ -66,8 +63,7 @@ class AdminStaffListTest extends TestCase
         $response->assertDontSee('テスト管理者');
     }
 
-    /** @test */
-    public function スタッフ別月次勤怠一覧へのリンクが表示される()
+    public function test_displays_staff_monthly_attendance_links(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -86,8 +82,7 @@ class AdminStaffListTest extends TestCase
         );
     }
 
-    /** @test */
-    public function 一般ユーザーはスタッフ一覧にアクセスできない()
+    public function test_general_user_cannot_access_staff_list(): void
     {
         $staff = User::factory()->create([
             'admin_status' => false,
@@ -99,8 +94,7 @@ class AdminStaffListTest extends TestCase
         $response->assertStatus(403);
     }
 
-    /** @test */
-    public function 未ログインユーザーはスタッフ一覧にアクセスできない()
+    public function test_guest_is_redirected_from_staff_list(): void
     {
         $response = $this->get('/admin/staff/list');
 
