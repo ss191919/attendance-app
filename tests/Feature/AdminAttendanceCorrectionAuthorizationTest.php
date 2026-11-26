@@ -12,8 +12,7 @@ class AdminAttendanceCorrectionAuthorizationTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
-    public function 一般ユーザーは修正申請を承認できない()
+    public function test_general_user_cannot_approve_correction_requests(): void
     {
         $user = User::factory()->create([
             'admin_status' => false,
@@ -51,8 +50,7 @@ class AdminAttendanceCorrectionAuthorizationTest extends TestCase
         ]);
     }
 
-    /** @test */
-    public function 未ログインユーザーは修正申請を承認できない()
+    public function test_guest_cannot_approve_correction_requests(): void
     {
         $staff = User::factory()->create([
             'admin_status' => false,
@@ -91,8 +89,7 @@ class AdminAttendanceCorrectionAuthorizationTest extends TestCase
         ]);
     }
 
-    /** @test */
-    public function 一般ユーザーには一般用の修正申請一覧が表示される()
+    public function test_general_user_can_view_general_correction_request_list(): void
     {
         $user = User::factory()->create([
             'admin_status' => false,
@@ -105,8 +102,7 @@ class AdminAttendanceCorrectionAuthorizationTest extends TestCase
         $response->assertViewIs('user.user-application-list');
     }
 
-    /** @test */
-    public function 一般ユーザーは修正申請の承認詳細画面を閲覧できない()
+    public function test_general_user_cannot_view_approval_details(): void
     {
         $user = User::factory()->create([
             'admin_status' => false,
@@ -118,8 +114,7 @@ class AdminAttendanceCorrectionAuthorizationTest extends TestCase
         $response->assertForbidden();
     }
 
-    /** @test */
-    public function 未ログインユーザーは修正申請の承認詳細画面を閲覧できない()
+    public function test_guest_cannot_view_approval_details(): void
     {
         $response = $this->get('/stamp_correction_request/approve/1');
 
