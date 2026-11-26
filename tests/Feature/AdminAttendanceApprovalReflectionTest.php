@@ -13,8 +13,7 @@ class AdminAttendanceApprovalReflectionTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
-    public function 承認後の修正内容が一般ユーザーの勤怠詳細画面に反映される(): void
+    public function test_approved_correction_is_reflected_in_attendance_details(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
