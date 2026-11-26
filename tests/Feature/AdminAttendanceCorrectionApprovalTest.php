@@ -14,8 +14,7 @@ class AdminAttendanceCorrectionApprovalTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
-    public function 管理者が修正申請を承認すると勤怠情報が更新される()
+    public function test_approval_updates_attendance(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -61,8 +60,7 @@ class AdminAttendanceCorrectionApprovalTest extends TestCase
         ]);
     }
 
-    /** @test */
-    public function 管理者が修正申請を承認すると休憩時間が更新される()
+    public function test_approval_updates_break_times(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -121,8 +119,7 @@ class AdminAttendanceCorrectionApprovalTest extends TestCase
         $this->assertDatabaseCount('break_times', 1);
     }
 
-    /** @test */
-    public function 承認済みの修正申請を再承認しても休憩データは重複しない()
+    public function test_approving_twice_does_not_duplicate_break_times(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
