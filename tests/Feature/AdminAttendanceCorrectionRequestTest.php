@@ -12,8 +12,7 @@ class AdminAttendanceCorrectionRequestTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
-    public function 管理者は修正申請一覧を閲覧できる()
+    public function test_admin_can_view_correction_request_list(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -27,8 +26,7 @@ class AdminAttendanceCorrectionRequestTest extends TestCase
         $response->assertSee('申請一覧');
     }
 
-    /** @test */
-    public function 管理者は承認待ちの修正申請を一覧で確認できる()
+    public function test_admin_can_view_pending_correction_requests(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -66,8 +64,7 @@ class AdminAttendanceCorrectionRequestTest extends TestCase
         );
     }
 
-    /** @test */
-    public function 管理者は承認済みの修正申請を一覧で確認できる()
+    public function test_admin_can_view_approved_correction_requests(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -105,8 +102,7 @@ class AdminAttendanceCorrectionRequestTest extends TestCase
         );
     }
 
-    /** @test */
-    public function 管理者は修正申請の詳細内容を確認できる()
+    public function test_admin_can_view_correction_request_details(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
@@ -143,8 +139,7 @@ class AdminAttendanceCorrectionRequestTest extends TestCase
         $response->assertSee('打刻時刻の修正');
     }
 
-    /** @test */
-    public function 管理者は複数ユーザーの承認待ち申請を確認できる()
+    public function test_admin_can_view_pending_requests_from_multiple_staff_members(): void
     {
         $admin = User::factory()->create([
             'admin_status' => true,
