@@ -46,7 +46,7 @@
 ### 1. リポジトリのクローン
 
 ```bash
-git clone <リポジトリURL>
+git clone https://github.com/ss191919/attendance-app.git
 cd attendance-app
 ```
 
