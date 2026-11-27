@@ -99,7 +99,7 @@ DB_PASSWORD=設定したパスワード
 ### 7. npmパッケージのインストール・ビルド
 
 ```bash
-./vendor/bin/sail npm install
+./vendor/bin/sail npm ci
 ./vendor/bin/sail npm run build
 ```
 
@@ -134,11 +134,30 @@ http://localhost
 
 ## テスト
 
-以下のコマンドでテストを実行できます。
+### 1. テスト用環境設定ファイルの作成
+
+```bash
+cp .env .env.testing
+```
+
+`.env.testing` の以下の項目を変更してください。
+
+```env
+APP_ENV=testing
+DB_DATABASE=testing
+```
+
+その他のデータベース接続情報は `.env` と同じ設定を使用してください。
+
+テスト用データベースは、SailのMySQL初回初期化時に自動作成されます。
+
+### 2. テストの実行
 
 ```bash
 ./vendor/bin/sail artisan test --env=testing
 ```
+
+※ テストは開発用データベースとは別の `testing` データベースで実行してください。
 
 ## 補足
 
