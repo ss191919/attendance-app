@@ -41,6 +41,10 @@
 - Vite
 - PHPUnit
 
+## ER図
+
+![ER図](docs/er-diagram2.png)
+
 ## 環境構築
 
 ### 1. リポジトリのクローン
